@@ -49,6 +49,22 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
-$route['default_controller'] = 'welcome';
+$route['default_controller'] = 'Auth';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
+
+//login
+$route['login'] = 'Auth/login';
+
+//sidebar
+$path = 'Dashboard/';
+$route['dashboard'] = $path . 'dashboard';
+$route['home'] = $path . 'home';
+$route['daily_report'] = $path . 'daily_report';
+$route['shifts'] = $path . 'shifts';
+$route['user'] = $path . 'user';
+$route['vessels'] = $path . 'vessels';
+
+//backend
+$route['Api/get_office'] = 'Api/get_office';
+$route['report/generate/(:num)'] = 'report/generate/$1';

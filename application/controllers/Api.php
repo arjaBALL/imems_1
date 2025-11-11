@@ -1,0 +1,449 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Api extends CI_Controller
+{
+    public function __construct()
+    {
+        parent::__construct();
+        $this->load->database();
+        $this->load->model('Office_model');
+        $this->load->model('Role_model');
+        $this->load->model('User_model');
+        $this->load->model('Status_model');
+        $this->load->model('Vessels_model');
+        $this->load->model('Daily_report_model');
+        $this->load->model('Shift_model');
+    }
+
+    public function index()
+    {
+        $this->load->view('office_view');
+        $data['scripts'] = ['user'];
+    }
+
+    public function get_office()
+    {
+        header('Content-Type: application/json');
+        $office = $this->Office_model->get_all_office();
+        echo json_encode($office);
+    }
+
+    public function get_role()
+    {
+        header('Content-Type: application/json');
+        $role = $this->Role_model->get_all_role();
+        echo json_encode($role);
+    }
+
+    public function get_status()
+    {
+        header('Content-Type: application/json');
+        $status = $this->Status_model->get_all_status();
+        echo json_encode($status);
+    }
+
+       public function get_vessels()
+    {
+        header('Content-Type: application/json');
+        $vessels = $this->Vessels_model->get_all_vessels();
+        echo json_encode($vessels);
+    }
+    
+     public function get_activity()
+    {
+        header('Content-Type: application/json');
+        $activity = $this->Status_model->get_all_activity();
+        echo json_encode($activity);
+    }
+
+         public function get_level()
+    {
+        header('Content-Type: application/json');
+        $level = $this->Status_model->get_all_level();
+        echo json_encode($level);
+    }
+
+         public function get_sstatus()
+    {
+        header('Content-Type: application/json');
+        $status = $this->Status_model->get_all_hstatus();
+        echo json_encode($status);
+    }
+
+           public function get_daily_report()
+    {
+        header('Content-Type: application/json');
+        $daily_reports = $this->Daily_report_model->get_daily_report();
+        echo json_encode($daily_reports);
+    }
+
+        public function fetch_shift_reports()
+    {
+        header('Content-Type: application/json');
+        $shift_reports = $this->Shift_model->get_shift_reports();
+        echo json_encode($shift_reports);
+    }
+
+    public function save_user()
+    {
+        $userName = $this->input->post('userName');
+        $lastName = $this->input->post('lastName');
+        $firstName = $this->input->post('firstName');
+        $middleName = $this->input->post('middleName');
+        $contactNumber = $this->input->post('contactNumber');
+        $role = $this->input->post('role');
+        $office = $this->input->post('office');
+        $status = $this->input->post('status');
+        $password = $this->input->post('password');
+
+        if (empty($lastName) || empty($firstName) || empty($middleName) || empty($userName) || empty($contactNumber) || empty($role) || empty($office) || empty($password)) {
+            echo json_encode(['status' => 'error', 'message' => 'All Fields Required']);
+            return;
+        }
+
+        $data = [
+            'username' => $userName,
+            'l_name' => $lastName,
+            'f_name' => $firstName,
+            'm_initial' => $middleName,
+            'c_number' => $contactNumber,
+            'role_id' => $role,
+            'office_id' => $office,
+            'status_id' => $status,
+            'password' => password_hash($password, PASSWORD_DEFAULT)
+        ];
+        $insert_id = $this->User_model->insert_user($data);
+        if ($insert_id) {
+            echo json_encode(['status' => 'success']);
+        } else {
+            echo json_encode(['status' => 'error', 'message' => 'Failed to insert user']);
+        }
+    }
+
+    public function fetch_users()
+    {
+        $users = $this->User_model->get_all_users();
+        echo json_encode($users);
+    }
+
+    public function update_user()
+    {
+        $id = $this->input->post('id');
+
+        $data = [
+            'username' => $this->input->post('userName'),
+            'l_name' => $this->input->post('lastName'),
+            'f_name' => $this->input->post('firstName'),
+            'm_initial' => $this->input->post('middleName'),
+            'c_number' => $this->input->post('contactNumber'),
+            'role_id' => $this->input->post('role'),
+            'office_id' => $this->input->post('office'),
+            'status_id' => $this->input->post('status'),
+        ];
+
+        // Only update password if provided
+        $password = $this->input->post('password');
+        if (!empty($password)) {
+            $data['password'] = password_hash($password, PASSWORD_DEFAULT);
+        }
+
+        $result = $this->User_model->update_user($id, $data);
+
+        if ($result) {
+            echo json_encode(['status' => 'success']);
+        } else {
+            echo json_encode(['status' => 'error', 'message' => 'Failed to update user']);
+        }
+    }
+
+    public function delete_user() {
+    $id = $this->input->post('id'); // Get user ID from AJAX
+
+    if (!$id) {
+        echo json_encode(['status' => 'error', 'message' => 'ID is required']);
+        return;
+    }
+
+    $result = $this->User_model->delete_user($id);
+
+    if ($result) {
+        echo json_encode(['status' => 'success']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to delete user']);
+    }
+}
+
+public function save_daily_report()
+{
+    $vessels = $this->input->post('vessels');
+    $inputmmsi = $this->input->post('inputmmsi');
+    $inputdate = $this->input->post('inputdate');
+    $latDegrees = $this->input->post('latDegrees');
+    $latMinutes = $this->input->post('latMinutes');
+    $latSeconds = $this->input->post('latSeconds');
+    $longDegrees = $this->input->post('longDegrees');
+    $longMinutes = $this->input->post('longMinutes');
+    $longSeconds = $this->input->post('longSeconds');
+    $portRegistration = $this->input->post('portRegistration');
+    $activity = $this->input->post('activity');
+    $remarks = $this->input->post('remarks');
+
+    if (empty($vessels) || 
+        empty($inputmmsi) ||
+        empty($inputdate) ||  
+        empty($latDegrees) || 
+        empty($longDegrees) ||         
+        empty($latMinutes) || 
+        empty($longMinutes) || 
+        empty($latSeconds) || 
+        empty($longSeconds) || 
+        empty($activity) || 
+        empty($portRegistration)) {
+        echo json_encode(['status' => 'error', 'message' => 'Required fields missing']);
+        return;
+    }
+
+
+   $data = [
+        'vessel_id' => $vessels,
+        'mmsi' => $inputmmsi,
+        'date' => $inputdate,
+        'latitude' => "{$latDegrees} {$latMinutes} {$latSeconds}",
+        'longitude' => "{$longDegrees} {$longMinutes} {$longSeconds}",
+        'activity_id' => $activity,
+        'port_of_registration' => $portRegistration,
+        'remarks' => $remarks,
+    ];
+
+    $this->db->insert('tbl_daily_report', $data);
+    $insert_id = $this->db->insert_id();
+
+    if ($insert_id) {
+        echo json_encode(['status' => 'success', 'message' => 'Report saved successfully']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to save report']);
+    }
+}
+
+    public function fetch_daily_report()
+    {
+        $report = $this->Daily_report_model->get_all_report();
+        echo json_encode($report);
+    }
+public function update_report()
+{
+    $id = $this->input->post('id'); // report ID from hidden input
+
+    $data = [
+        'vessel_id' => $this->input->post('vessels'),
+        'mmsi' => $this->input->post('inputmmsi'),
+        'date' => $this->input->post('inputdate'),
+        'latitude' => $this->input->post('latDegrees') . ' ' . 
+                      $this->input->post('latMinutes') . ' ' . 
+                      $this->input->post('latSeconds'),
+        'longitude' => $this->input->post('longDegrees') . ' ' . 
+                       $this->input->post('longMinutes') . ' ' . 
+                       $this->input->post('longSeconds'),
+        'activity_id' => $this->input->post('activity'),
+        'port_of_registration' => $this->input->post('portRegistration'),
+        'remarks' => $this->input->post('remarks'),
+    ];
+
+    // Call model function to update report
+    $result = $this->Daily_report_model->update_report($id, $data);
+
+    if ($result) {
+        echo json_encode(['status' => 'success', 'message' => 'Report updated successfully']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to update report']);
+    }
+}
+
+public function delete_report() {
+    $id = $this->input->post('id'); // Get report ID from AJAX
+
+    if (!$id) {
+        echo json_encode(['status' => 'error', 'message' => 'ID is required']);
+        return;
+    }
+
+    $result = $this->Daily_report_model->delete_report($id);
+
+    if ($result) {
+        echo json_encode(['status' => 'success', 'message' => 'Report deleted successfully']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to delete report']);
+    }
+}
+
+//shift report 
+
+public function save_daily_shift()
+{
+    // Collect form data
+    $operator1 = $this->input->post('operator1');
+    $operator2 = $this->input->post('operator2');
+    $date      = $this->input->post('date');
+    $start     = $this->input->post('start');
+    $end       = $this->input->post('end');
+    $shiftType = $this->input->post('shiftType');
+    $startDate = $this->input->post('startDate');
+    $endDate   = $this->input->post('endDate');
+    $summary   = $this->input->post('summary');
+    $critical  = $this->input->post('critical');
+    $high      = $this->input->post('high');
+    $standard  = $this->input->post('standard');
+
+    // Decode alerts (JSON from JS)
+    $alerts_json = $this->input->post('alerts');
+    $alerts = !empty($alerts_json) ? json_decode($alerts_json, true) : [];
+
+    log_message('error', 'SHIFT DEBUG: ' . json_encode($_POST));
+
+    // Start transaction for data integrity
+    $this->db->trans_start();
+
+    // ✅ 1. Insert total handovers summary first
+    $total_handovers_id = $this->Shift_model->insert_total_handovers([
+        'critical' => $critical ?: 0,
+        'high'     => $high ?: 0,
+        'standard' => $standard ?: 0,
+    ]);
+
+    // ✅ 2. Insert shift report (without handovers_id - removed from structure)
+    $shift_id = $this->Shift_model->insert_shift_report([
+        'operator_id_one'    => $operator1,
+        'operator_id_two'    => $operator2,
+        'shift_duration'     => 0,
+        'start_time'         => $start,
+        'end_time'           => $end,
+        'shift_period_id'    => $shiftType,
+        'start_date'         => $startDate,
+        'end_date'           => $endDate,
+        'summary'            => $summary,
+        'total_handovers_id' => $total_handovers_id,
+        'date'               => $date,
+        'status'             => 'Draft'
+    ]);
+
+    if (!$shift_id) {
+        $this->db->trans_rollback();
+        echo json_encode(['status' => 'error', 'message' => 'Failed to insert shift report']);
+        return;
+    }
+
+    // ✅ 3. Insert each alert with shift_report_id relationship
+    if (!empty($alerts)) {
+        foreach ($alerts as $alert) {
+            $this->Shift_model->insert_shift_alert([
+                'shift_report_id' => $shift_id,  // NEW: Link to shift report
+                'alert_id'        => isset($alert['alert_id']) ? $alert['alert_id'] : 0,
+                'description'     => isset($alert['description']) ? $alert['description'] : '',
+                'level'           => isset($alert['level']) ? $alert['level'] : '',
+                'status'          => isset($alert['status']) ? $alert['status'] : '',
+            ]);
+        }
+    }
+
+    // Complete transaction
+    $this->db->trans_complete();
+
+    if ($this->db->trans_status() === FALSE) {
+        echo json_encode(['status' => 'error', 'message' => 'Transaction failed']);
+        return;
+    }
+
+    echo json_encode(['status' => 'success', 'shift_id' => $shift_id]);
+}
+
+public function update_shift_report()
+{
+    $id = $this->input->post('id');
+
+    if (empty($id)) {
+        echo json_encode(['status' => 'error', 'message' => 'Missing report ID.']);
+        return;
+    }
+
+    $data = [
+        'operator_id_one' => $this->input->post('operator1'),
+        'operator_id_two' => $this->input->post('operator2'),
+        'start_time'      => $this->input->post('start'),
+        'end_time'        => $this->input->post('end'),
+        'shift_period_id' => $this->input->post('shiftType'),
+        'start_date'      => $this->input->post('startDate'),
+        'end_date'        => $this->input->post('endDate'),
+        'summary'         => $this->input->post('summary'),
+        'date'            => $this->input->post('inputdate'),
+        'critical'        => isset($_POST['critical']) ? $this->input->post('critical') : 0,
+        'high'            => isset($_POST['high']) ? $this->input->post('high') : 0,
+        'standard'        => isset($_POST['standard']) ? $this->input->post('standard') : 0,
+    ];
+
+    // Build alerts array
+    $alerts = [];
+    $handover_ids = $this->input->post('handover_id');
+    $alert_ids    = $this->input->post('alert_id');
+    $descriptions = $this->input->post('description');
+    $levels       = $this->input->post('level');
+    $statuses     = $this->input->post('status');
+
+    if (!empty($alert_ids)) {
+        for ($i = 0; $i < count($alert_ids); $i++) {
+            $alerts[] = [
+                'id'          => isset($handover_ids[$i]) ? $handover_ids[$i] : null,
+                'alert_id'    => isset($alert_ids[$i]) ? $alert_ids[$i] : '',
+                'description' => isset($descriptions[$i]) ? $descriptions[$i] : '',
+                'level'       => isset($levels[$i]) ? $levels[$i] : '',
+                'status'      => isset($statuses[$i]) ? $statuses[$i] : ''
+            ];
+        }
+    }
+
+    $result = $this->Shift_model->update_shift_report($id, $data, $alerts);
+
+    if ($result) {
+        echo json_encode(['status' => 'success', 'message' => 'Shift report updated successfully.']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to update report.']);
+    }
+}
+
+
+public function update_shift_status()
+{
+    $id = $this->input->post('id');
+
+    if (empty($id)) {
+        echo json_encode(['status' => 'error', 'message' => 'Missing report ID.']);
+        return;
+    }
+
+    $this->load->model('Shift_model');
+      $data = [
+        'status' => 'submitted',
+        'date_submitted' => date('Y-m-d H:i:s') // current date and time
+    ];
+    $update = $this->Shift_model->update_status($id, $data);
+
+    if ($update) {
+        echo json_encode(['status' => 'success', 'message' => 'Report successfully submitted.']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to update report status.']);
+    }
+}
+
+public function delete_shift_report($id)
+{
+    $this->load->model('Shift_model');
+
+    if ($this->Shift_model->delete_shift_report($id)) {
+        echo json_encode(['status' => 'success', 'message' => 'Report deleted successfully.']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Report not found or could not be deleted.']);
+    }
+}
+
+
+}
