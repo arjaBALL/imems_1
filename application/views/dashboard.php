@@ -1,15 +1,4 @@
 <main class="container-fluid py-4"> 
-  <!-- Breadcrumb -->
-  <nav aria-label="breadcrumb" class="mb-4">
-    <ol class="breadcrumb mb-0">
-      <li class="breadcrumb-item">
-        <a href="dashboard" class="text-decoration-none">
-          <i class="fa-solid fa-house me-1"></i> Home
-        </a>
-      </li>
-      <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
-    </ol>
-  </nav>
 
   <!-- Dashboard Cards Section -->
   <div class="bg-style p-4 rounded-4 shadow-sm mb-3">
@@ -141,52 +130,134 @@
     </div> <!-- End row -->
 </div> <!-- End bg-style -->
 
-  <div class="row">
-    <div class="mb-3 col-2 " style="display: none;">
-      <label for="filterLevelSelect" class="form-label mb-0">
-        <small>Port of Registration</small>
-      </label>
-      <select id="filterLevelSelect" name="filterLevelSelect" class="form-select form-select-sm">
-        <option value="">Choose:</option>
-          <?php foreach($levels as $level): ?>
-              <option value="<?= $level['id'] ?>"><?= $level['level'] ?></option>
-          <?php endforeach; ?>
-      </select>
+    <ul class="nav nav-tabs" id="reportTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="daily-tab" data-bs-toggle="tab" data-bs-target="#daily" type="button" role="tab" aria-controls="daily" aria-selected="true">
+              Shift  Report
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="shift-tab" data-bs-toggle="tab" data-bs-target="#shift" type="button" role="tab" aria-controls="shift" aria-selected="false">
+                 Daily Report
+            </button>
+        </li>
+    </ul>
+
+  <div class="tab-content mt-3" id="reportTabsContent">
+    <div class="tab-pane fade show active" id="daily" role="tabpanel" aria-labelledby="daily-tab">
+      <div class="row">
+        <div class="mb-3 col-2 " style="display: none;">
+            <label for="filterLevelSelect" class="form-label mb-0">
+              <small>Port of Registration</small>
+            </label>
+            <select id="filterLevelSelect" name="filterLevelSelect" class="form-select form-select-sm">
+              <option value="">Choose:</option>
+                <?php foreach($levels as $level): ?>
+                    <option value="<?= $level['id'] ?>"><?= $level['level'] ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="mb-3 col-2" style="display: none;">
+          <label for="filterStatusSelect" class="form-label mb-0">
+            <small>Status</small>
+          </label>
+          <select id="filterStatusSelect" name="filterStatusSelect" class="form-select form-select-sm" required>
+            <option value="">Choose:</option>
+            <?php foreach($hstatus as $status): ?>
+                <option value="<?= $status['id'] ?>"><?= $status['status'] ?></option>
+            <?php endforeach; ?>
+          </select> 
+        </div>
+        <div class="col" style="display: none;">
+          <div class="col-2">
+            <button id="resetFiltersBtn" class="btn border btn-sm mt-4"><small><i class="fa-solid fa-arrow-rotate-right"></i> Reset Filters</small></button>
+          </div>
+        </div>
+        <table class="table table-hover table-bordered text-center">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Operators</th>
+              <th scope="col">Start Time</th>
+              <th scope="col">End Time</th>
+              <th scope="col">Summary</th>
+              <th scope="col">Date</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+            <tbody id="shiftReportData" >
+            </tbody>
+        </table>
+      </div>
   </div>
-  <div class="mb-3 col-2" style="display: none;">
-    <label for="filterStatusSelect" class="form-label mb-0">
-      <small>Status</small>
-    </label>
-    <select id="filterStatusSelect" name="filterStatusSelect" class="form-select form-select-sm" required>
-      <option value="">Choose:</option>
-      <?php foreach($hstatus as $status): ?>
-          <option value="<?= $status['id'] ?>"><?= $status['status'] ?></option>
-      <?php endforeach; ?>
-    </select> 
-  </div>
-  <div class="col" style="display: none;">
-    <div class="col-2">
-      <button id="resetFiltersBtn" class="btn border btn-sm mt-4"><small><i class="fa-solid fa-arrow-rotate-right"></i> Reset Filters</small></button>
+
+    <div class="tab-pane fade" id="shift" role="tabpanel" aria-labelledby="shift-tab">
+      <div class="row">
+        <div class="col-3">
+        <div class="row g-2 mb-3">
+      <!-- Start Date -->
+      <div class="col-4">
+        <div class="form-group">
+          <label for="startDate"><small>Start Date</small></label>
+          <input type="date" class="form-control form-control-sm" name="startDate" id="startDate" required>
+        </div>
+      </div>
+
+      <!-- End Date -->
+      <div class="col-4">
+        <div class="form-group">
+          <label for="endDate"><small>End Date</small></label>
+          <input type="date" class="form-control form-control-sm" name="endDate" id="endDate" required>
+        </div>
+      </div>
+
+      <!-- First Button -->
+      <div class="col-2 d-flex align-items-end">
+        <button class="btn btn-sm btn-warning w-100" id="resetDateFiltersBtn" title="Reset Date">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+
+      <!-- Second Button -->
+      <div class="col-2 d-flex align-items-end">
+        <button class="btn btn-sm btn-success w-100" id="printDailyReport" title="Print Report">
+          <i class="fa-solid fa-print"></i>
+        </button>
+      </div>
     </div>
+
+    <table class="table table-hover table-bordered text-center">
+          <thead>
+            <tr>
+              <th style="width: 10%;"> <input type="checkbox" id="selectAllToday" class="form-check-input" /></th>
+              <th style="width: ;">Date</th>
+              <th style="width: ;"></th>
+            </tr>
+          </thead>
+            <tbody id="dailyReportDate" >
+            </tbody>
+        </table>
   </div>
-  <table class="table table-hover table-bordered text-center">
+  <div class="col-9">
+      <table class="table table-hover table-bordered text-center">
     <thead>
       <tr>
         <th scope="col"></th>
-        <th scope="col">Operators</th>
-        <th scope="col">Start Time</th>
-        <th scope="col">End Time</th>
-        <th scope="col">Summary</th>
-        <th scope="col">Date</th>
-        <th scope="col"></th>
+        <th scope="col">VESSEL NAME</th>
+        <th scope="col">MMSI/ID</th>
+        <th scope="col">Latitude</th>
+        <th scope="col">Longitude</th>
+        <th scope="col">Address/Port of Registration</th>
+        <th scope="col">Status/Activity</th>
+        <th scope="col">Remarks</th>
       </tr>
     </thead>
-      <tbody id="shiftReportData" >
-      </tbody>
+    <tbody id="dailyReportData" >
+    </tbody>
   </table>
-
   </div>
-
+  </div>
+</div>
     <!-- Edit Report Modal -->
  <div class="modal fade" id="editReportModal" tabindex="-1" aria-labelledby="editReportModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-xl">

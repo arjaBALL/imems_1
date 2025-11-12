@@ -74,7 +74,8 @@ class Api extends CI_Controller
            public function get_daily_report()
     {
         header('Content-Type: application/json');
-        $daily_reports = $this->Daily_report_model->get_daily_report();
+        $date = $this->input->get('date');
+        $daily_reports = $this->Daily_report_model->get_daily_report($date);
         echo json_encode($daily_reports);
     }
 
@@ -83,6 +84,34 @@ class Api extends CI_Controller
         header('Content-Type: application/json');
         $shift_reports = $this->Shift_model->get_shift_reports();
         echo json_encode($shift_reports);
+    }
+
+        public function fetch_daily_report_date()
+    {
+        $daily_reports = $this->Daily_report_model->fetch_daily_report_date();
+        header('Content-Type: application/json');
+        echo json_encode($daily_reports);
+    }
+
+        public function fetch_submitted_daily_report()
+    {   
+        $date = $this->input->get('date');
+        $report = $this->Daily_report_model->get_all_submitted_report($date);
+        echo json_encode($report);
+    }
+
+        public function fetch_daily_report_today()
+    {
+        $today = date('Y-m-d'); // get today’s date
+        $report = $this->Daily_report_model->get_all_report($today);
+        echo json_encode($report);
+    }
+
+         public function print_submitted_daily_report()
+    {   
+        $date = $this->input->get('date');
+        $report = $this->Daily_report_model->print_all_submitted_report($date);
+        echo json_encode($report);
     }
 
     public function save_user()
@@ -190,7 +219,6 @@ public function save_daily_report()
     $remarks = $this->input->post('remarks');
 
     if (empty($vessels) || 
-        empty($inputmmsi) ||
         empty($inputdate) ||  
         empty($latDegrees) || 
         empty($longDegrees) ||         
@@ -227,8 +255,9 @@ public function save_daily_report()
 }
 
     public function fetch_daily_report()
-    {
-        $report = $this->Daily_report_model->get_all_report();
+    {   
+        $date = $this->input->get('date');
+        $report = $this->Daily_report_model->get_all_report($date);
         echo json_encode($report);
     }
 public function update_report()
@@ -433,6 +462,75 @@ public function update_shift_status()
         echo json_encode(['status' => 'error', 'message' => 'Failed to update report status.']);
     }
 }
+
+public function update_daily_status()
+{
+    $id = $this->input->post('id');
+
+    if (empty($id)) {
+        echo json_encode(['status' => 'error', 'message' => 'Missing report ID.']);
+        return;
+    }
+
+    $this->load->model('Daily_report_model');
+      $data = [
+        'status' => 'submitted',
+        'date_submitted' => date('Y-m-d H:i:s') // current date and time
+    ];
+    $update = $this->Daily_report_model->update_status($id, $data);
+
+    if ($update) {
+        echo json_encode(['status' => 'success', 'message' => 'Report successfully submitted.']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to update report status.']);
+    }
+}
+
+ public function submit_reports() {
+        $report_ids = $this->input->post('report_ids'); // array of IDs
+
+        if(!is_array($report_ids) || empty($report_ids)) {
+            echo json_encode(['success' => false, 'message' => 'No reports selected']);
+            return;
+        }
+
+        $result = $this->Daily_report_model->submit_reports($report_ids);
+
+        if($result) {
+            echo json_encode(['success' => true, 'message' => 'Reports submitted successfully']);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to submit reports']);
+        }
+    }
+
+public function submit_all_reports() {
+    $ids = $this->input->post('ids'); // get POSTed array of IDs
+
+    if (empty($ids) || !is_array($ids)) {
+        echo json_encode([
+            'success' => false,
+            'message' => 'No IDs received'
+        ]);
+        return;
+    }
+
+    // Call model to update reports
+    $updatedCount = $this->Daily_report_model->submit_all_reports($ids);
+
+    if ($updatedCount > 0) {
+        echo json_encode([
+            'success' => true,
+            'updated' => $updatedCount
+        ]);
+    } else {
+        echo json_encode([
+            'success' => false,
+            'message' => 'Failed to update reports'
+        ]);
+    }
+}
+
+
 
 public function delete_shift_report($id)
 {

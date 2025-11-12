@@ -1,54 +1,103 @@
-<main>
+<main> 
   <div class="d-flex justify-content-end my-3">
     <a class="btn btn-primary" data-bs-toggle="modal" href="#exampleModalToggle" role="button">New Report</a>
   </div>
-<div class="row">
-  <div class="mb-3 col-2">
-    <label for="filterActivitySelect" class="form-label mb-0">
-      <small>Activity</small>
-    </label>
-    <select id="filterActivitySelect" name="filterActivitySelect" class="form-select form-select-sm">
-      <option value="">Choose:</option>
-      <?php foreach($activities as $activity): ?>
-          <option value="<?= $activity['id'] ?>"><?= $activity['activity'] ?></option>
-      <?php endforeach; ?>
-    </select>
-</div>
 
-<div class="mb-3 col-2">
-    <label for="filterPortSelect" class="form-label mb-0">
-      <small>Port of Registration</small>
-    </label>
-    <select id="filterPortSelect" name="filterPortSelect" class="form-select form-select-sm">
-      <option value="">Choose:</option>
-      <?php foreach($daily_reports as $report): ?>
-          <option value="<?= $report ?>"><?= $report ?></option>
-      <?php endforeach; ?>
-    </select>
-</div>
-<div class="col">
-  <div class="col-2">
-  <button id="resetFiltersBtn" class="btn border btn-sm mt-4"><small><i class="fa-solid fa-arrow-rotate-right"></i> Reset Filters</small></button>
-</div>
-</div>
-  <table class="table table-hover table-bordered text-center">
-    <thead>
-      <tr>
-        <th scope="col"></th>
-        <th scope="col">VESSEL NAME</th>
-        <th scope="col">MMSI/ID</th>
-        <th scope="col">Latitude</th>
-        <th scope="col">Longitude</th>
-        <th scope="col">Address/Port of Registration</th>
-        <th scope="col">Status/Activity</th>
-        <th scope="col">Remarks</th>
-        <th scope="col">Date</th>
-        <th scope="col"></th>
-      </tr>
-    </thead>
-    <tbody id="dailyReportData" >
-    </tbody>
-  </table>
+  <ul class="nav nav-tabs" id="reportTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="today-tab" data-bs-toggle="tab" data-bs-target="#today" type="button" role="tab" aria-controls="today" aria-selected="true">
+        Today
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab" aria-controls="all" aria-selected="false">
+        All
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content mt-3" id="reportTabsContent">
+    <!-- Today Tab -->
+    <div class="tab-pane fade show active" id="today" role="tabpanel" aria-labelledby="today-tab">
+      <table class="table table-hover table-bordered text-center">
+        <thead>
+          <tr>
+            <th>
+              <input type="checkbox" id="selectAllToday" class="form-check-input">
+            </th>
+            <th>Vessel Name</th>
+            <th>MMSI/ID</th>
+            <th>Date</th>
+            <th>Coordinates</th>
+            <th>Port</th>
+            <th>Activity</th>
+            <th>Remarks</th>
+            <th><button class="btn btn-sm btn-success submitReportBtn"  id="submitAllTodayBtn" title="Submit Report">
+								<i class="fa-solid fa-paper-plane"></i> Submit All
+				</button></th>
+          </tr>
+        </thead>
+        <tbody id="todayReportData">
+          <!-- JS will populate today's reports -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- All Tab -->
+    <div class="tab-pane fade" id="all" role="tabpanel" aria-labelledby="all-tab">
+      <div class="row">
+        <!-- Filter controls -->
+        <div class="mb-3 col-2">
+          <label for="filterActivitySelect" class="form-label mb-0">
+            <small>Activity</small>
+          </label>
+          <select id="filterActivitySelect" name="filterActivitySelect" class="form-select form-select-sm">
+            <option value="">Choose:</option>
+            <?php foreach($activities as $activity): ?>
+                <option value="<?= $activity['id'] ?>"><?= $activity['activity'] ?></option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+
+        <div class="mb-3 col-2">
+          <label for="filterPortSelect" class="form-label mb-0">
+            <small>Port of Registration</small>
+          </label>
+          <select id="filterPortSelect" name="filterPortSelect" class="form-select form-select-sm">
+            <option value="">Choose:</option>
+            <?php foreach($daily_reports as $report): ?>
+                <option value="<?= $report ?>"><?= $report ?></option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+        
+        <div class="col">
+          <div class="col-2">
+            <button id="resetFiltersBtn" class="btn border btn-sm mt-4"><small><i class="fa-solid fa-arrow-rotate-right"></i> Reset Filters</small></button>
+          </div>
+        </div>
+      </div>
+
+      <table class="table table-hover table-bordered text-center">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">VESSEL NAME</th>
+            <th scope="col">MMSI/ID</th>
+            <th scope="col">Latitude</th>
+            <th scope="col">Longitude</th>
+            <th scope="col">Address/Port of Registration</th>
+            <th scope="col">Status/Activity</th>
+            <th scope="col">Remarks</th>
+            <th scope="col">Date</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody id="ReportData">
+        </tbody>
+      </table>
+    </div> <!-- CLOSING DIV FOR "ALL" TAB - THIS WAS MISSING! -->
+  </div>
 
   <!-- Modal -->
   <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
@@ -181,24 +230,24 @@
           <!-- Vessel Info Row -->
           <div class="row mb-3">
             <div class="col-4">
-  <div class="form-group">
-    <label class="form-label">Vessel Name</label>
-    <select name="vessels" id="editVesselsSelect" class="form-select" required>
-      <option selected>Choose...</option>
-      <?php foreach($vessels as $vessel): ?>
-        <option value="<?= $vessel['vesselID'] ?>" data-mmsi="<?= $vessel['mmsi_no'] ?>">
-          <?= $vessel['VesselName'] ?>
-        </option>
-      <?php endforeach; ?>
-    </select>
-  </div>
-</div>
-<div class="col-4">
-  <div class="form-group">
-    <label for="editInputmmsi">MMSI/ID</label>
-    <input type="text" class="form-control" name="inputmmsi" id="editInputmmsi" placeholder="MMSI" readonly>
-  </div>
-</div>
+              <div class="form-group">
+                <label class="form-label">Vessel Name</label>
+                <select name="vessels" id="editVesselsSelect" class="form-select" required>
+                  <option selected>Choose...</option>
+                  <?php foreach($vessels as $vessel): ?>
+                    <option value="<?= $vessel['vesselID'] ?>" data-mmsi="<?= $vessel['mmsi_no'] ?>">
+                      <?= $vessel['VesselName'] ?>
+                    </option>
+                  <?php endforeach; ?>
+                </select>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="form-group">
+                <label for="editInputmmsi">MMSI/ID</label>
+                <input type="text" class="form-control" name="inputmmsi" id="editInputmmsi" placeholder="MMSI" readonly>
+              </div>
+            </div>
             <div class="col-4">
               <div class="form-group">
                 <label for="editInputdate">Date</label>

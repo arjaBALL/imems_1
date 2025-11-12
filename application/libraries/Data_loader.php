@@ -28,6 +28,7 @@ class Data_loader {
             'levels'                => $this->CI->Status_model->get_all_level(),  
             'hstatus'               => $this->CI->Status_model->get_all_hstatus(),
             'daily_reports'         => $this->CI->Daily_report_model->get_daily_report(),
+            'daily_reports_date'    => $this->CI->Daily_report_model->fetch_daily_report_date(),
             'total_daily_reports'   => $this->CI->Daily_report_model->totalReports(),
             'shift_reports'         => $this->CI->Shift_model->get_shift_reports(),
             'total_shift_reports'   => $this->CI->Shift_model->totalReports(),

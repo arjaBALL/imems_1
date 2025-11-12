@@ -65,7 +65,7 @@ class Dashboard extends MY_Controller {
     $this->get_session_data(),
             $this->data_loader->dropdowns(),
             ['content' => 'dashboard',
-                'scripts' => [ 'vessels','shifts','sweetalert_custom']],
+                'scripts' => [ 'vessels','shifts','daily_report','sweetalert_custom']],
             
         );
         $this->load->view('main', $data);
