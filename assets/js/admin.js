@@ -59,7 +59,6 @@ $(document).ready(function () {
 			dataType: "json",
 			success: function (response) {
 				reportCache = response || [];
-				renderTodayReportTable(reportCache);
 			},
 			error: function () {
 				$("#todayReportData").html(
@@ -257,7 +256,7 @@ $(document).ready(function () {
 		}
 
 		$("#ReportData").html(html);
-		paginateTable("ReportTable", [5, 10, 25], 5);
+		paginateTable("shifttTable", [5, 10, 25], 5);
 	}
 
 	function renderReportDailyTable(reports) {
@@ -328,71 +327,6 @@ $(document).ready(function () {
 
 		$("#userData").html(html);
 		paginateTable("dailyUserReportTable", [5, 10, 25], 5);
-	}
-
-	function renderTodayReportTable(reports) {
-		let html = "";
-
-		if (reports.length > 0) {
-			$.each(reports, function (i, report) {
-				let rowClass = "";
-				let actionButtons = "";
-				let checkbox = `<input type="checkbox" class="form-check-input checkRowToday" value="${report.id}">`;
-
-				if (
-					report.status === null ||
-					report.status === "" ||
-					report.status.toLowerCase() === "draft"
-				) {
-					actionButtons = `<button class="btn btn-sm btn-success submitReportBtn"
-                        data-id="${report.id}" title="Submit Report">
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                    <button class="btn btn-sm btn-primary editReportBtn"
-                        data-id="${report.id}"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editReportModal"
-                        title="Edit">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                    </button>
-                    <button class="btn btn-sm btn-danger deleteReportBtn"
-                        data-id="${report.id}" title="Delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>`;
-				} else if (
-					report.status &&
-					report.status.toLowerCase() === "submitted"
-				) {
-					rowClass = "table-success";
-					actionButtons = `
-					    <button class="btn btn-sm btn-warning mapLocationBtn" title="Print PDF">
-					        <i class="fa-solid fa-map-location-dot"></i>
-					    </button>
-					`;
-					checkbox = "";
-				}
-
-				html += `
-            <tr class="${rowClass}">
-                <td>${checkbox}</td>
-                <td>${report.vesselName || ""}</td>
-                <td>${report.mmsi || ""}</td>
-                <td>${report.latFormatted || ""}</td>
-                <td>${report.longFormatted || ""}</td>
-                <td>${report.port_of_registration || ""}</td>
-                <td>${report.activity || ""}</td>
-                <td>${report.remarks || ""}</td>
-                <td>${actionButtons}</td>
-            </tr>
-            `;
-			});
-		} else {
-			html =
-				'<tr><td colspan="10" class="text-center">No data available</td></tr>';
-		}
-
-		$("#todayReportData").html(html);
-		paginateTable("ReportTable", [5, 10, 25], 5);
 	}
 
 	$("#resetFiltersBtn").on("click", function () {

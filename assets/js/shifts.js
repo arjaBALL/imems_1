@@ -1,6 +1,7 @@
 $(document).ready(function () {
 	let reportCache = [];
 	loadReport();
+	loadShifttDate();
 
 	$("#shiftForm").submit(function (e) {
 		e.preventDefault();
@@ -141,7 +142,6 @@ $(document).ready(function () {
 					<td>${report.start_time || ""}</td>
 					<td>${report.end_time || ""}</td>
 					<td>${report.summary || ""}</td>
-					<td>${report.date || ""}</td>
 					<td>${actionButtons}</td>
 				</tr>
 			`;
@@ -152,6 +152,7 @@ $(document).ready(function () {
 		}
 
 		$("#shiftReportData").html(html);
+		paginateTable("allShiftReportTable", [10, 25], 5);
 	}
 
 	$("#filterLevelSelect, #filterStatusSelect").on("change", function () {
@@ -468,6 +469,64 @@ $(document).ready(function () {
 					},
 				});
 			}
+		});
+	});
+
+	function loadShifttDate() {
+		$.ajax({
+			url: BASE_URL + "index.php/Api/fetch_shift_report_date",
+			method: "GET",
+			dataType: "json",
+			success: function (reports) {
+				let html = "";
+				if (reports.length > 0) {
+					reports.forEach((report, i) => {
+						html += `<tr>
+                      <td><input type="checkbox" class="form-check-input checkRowToday" value="${
+												report.date
+											}"></td>
+						<td>${report.date || ""}</td>
+						<td>
+						<button class="btn btn-sm btn-info shiftReportBtn" 
+								data-date="${report.date}" 
+								title="Daily Report">
+							<i class="fa-solid fa-expand"></i>
+						</button>
+						</td>
+                    </tr>`;
+					});
+				} else {
+					html =
+						'<tr><td colspan="8" class="text-center">No data available</td></tr>';
+				}
+				$("#shiftReportDate").html(html);
+				paginateTable("dateShiftReportTable", [10, 25], 5);
+			},
+			error: function () {
+				$("#dailyShifttDate").html(
+					'<tr><td colspan="8" class="text-center">Failed to load data</td></tr>'
+				);
+			},
+		});
+	}
+
+	$(document).on("click", ".shiftReportBtn", function () {
+		const selectedDate = $(this).data("date");
+
+		// Fetch reports again (or reuse if you already have them)
+		$.ajax({
+			url: BASE_URL + "index.php/Api/fetch_submitted_shift_report",
+			method: "GET",
+			data: { date: selectedDate }, // send selected date to API
+			dataType: "json",
+			success: function (reports) {
+				renderReportTable(reports);
+			},
+			error: function () {
+				$("#shiftReportData").html(
+					'<tr><td colspan="10" class="text-center">Failed to load data</td></tr>'
+				);
+			},
 		});
 	});
 });

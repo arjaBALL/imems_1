@@ -174,3 +174,7 @@ table.table tbody tr.highlight-row td {
 	color: #007bff;
 	cursor: pointer;
 }
+
+.stamp {
+	background-color: #ffffff2b;
+}

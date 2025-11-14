@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard</title>
+  <title>Login</title>
+  <link rel="icon" type="image/png" href="<?= base_url('public/logo.png') ?>">
+
 <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -55,9 +57,9 @@
     </p>
 </div>
 
-
-  <small class="d-block mt-3">IMEMS PROJECT</small>
-  <small class="d-block">VMS Operators Reporting System</small>
+  <span class="p-1 border text-center rounded stamp">
+    <small class="d-block" style="font-size:13px;">IMEMS PROJECT</small>
+    <small class="d-block" style="font-size:13px;">VMS Operators Reporting System</small></span>
 </div>
 
 
@@ -66,12 +68,12 @@
       <h5 class="fw-bold mb-4 text-primary border-bottom pb-2">Login</h5>
 
       <div class="mb-3">
-        <label class="form-label">Username</label>
+        <label class="form-label"><i class="fa-solid fa-user"></i> Username</label>
         <input type="text" name="username" class="form-control" placeholder="Enter username" required>
       </div>
 
       <div class="mb-3">
-        <label class="form-label">Password</label>
+        <label class="form-label"><i class="fa-solid fa-user-lock"></i> Password</label>
         <input type="password" name="password" class="form-control" placeholder="Enter password" required>
       </div>
 

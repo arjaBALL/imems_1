@@ -11,8 +11,15 @@
   <div class="fs-5 fw-bold" >IMEMS</div>
 </div>
   <nav class="nav flex-column mt-3 px-2">
-    <a class="nav-link mb-2" href="<?=site_url('dashboard') ?>"><i class="fa-solid fa-pager"></i><span>Dashboard</span></a>
-    <a class="nav-link mb-2" href="<?=site_url('admin_dashboard') ?>"><i class="fas fa-home"></i><span>Home</span></a>
+      <?php if ($this->session->userdata('role_id') == 2): ?>
+          <a class="nav-link mb-2" href="<?= site_url('admin_dashboard') ?>">
+              <i class="fa-solid fa-pager"></i><span>Dashboard</span>
+          </a>
+      <?php else: ?>
+          <a class="nav-link mb-2" href="<?= site_url('dashboard') ?>">
+              <i class="fa-solid fa-pager"></i><span>Dashboard</span>
+          </a>
+      <?php endif; ?>
     <div class="dropdown">
       <a class="btn btn-dark dropdown-toggle w-100 text-start" href="#" role="button" data-bs-toggle="dropdown">
         <i class="fa-solid fa-calendar-days"></i><span> Daily Reports</span>

@@ -104,6 +104,16 @@ class Api extends CI_Controller
         echo json_encode($daily_reports);
     }
 
+      public function fetch_shift_report_date()
+    {
+        $user_id = $this->session->userdata('user_id');
+        $role = $this->session->userdata('role_id');
+        
+         $daily_reports = $this->Shift_model->fetch_shift_report_date($user_id, $role);
+        header('Content-Type: application/json');
+        echo json_encode($daily_reports);
+    }
+
     public function fetch_all_user_daily_report(){
         header('Content-Type: application/json');
         $date = $this->input->get('date');
@@ -116,7 +126,16 @@ class Api extends CI_Controller
         $date = $this->input->get('date');
          $user_id = $this->session->userdata('user_id'); // get logged-in user
         $role = $this->session->userdata('role_id');
-        $report = $this->Daily_report_model->get_all_user_submitted_report($date, $user_id, $role);
+        $report = $this->Daily_report_model->get_all_submitted_report($date, $user_id, $role);
+        echo json_encode($report);
+    }
+
+           public function fetch_submitted_shift_report()
+    {   
+        $date = $this->input->get('date');
+         $user_id = $this->session->userdata('user_id'); // get logged-in user
+        $role = $this->session->userdata('role_id');
+        $report = $this->Shift_model->get_all_shift_reports($date, $user_id, $role);
         echo json_encode($report);
     }
 

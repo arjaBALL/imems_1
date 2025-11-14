@@ -99,7 +99,7 @@ public function get_shift_reports($user_id)
     return $reports;
 }
 
-public function get_all_shift_reports()
+public function get_all_shift_reports($date = null)
 {
     $this->db->select([
         "sr.id",
@@ -129,6 +129,13 @@ public function get_all_shift_reports()
     $this->db->join("tbl_users AS u2", "u2.id = sr.operator_id_two", "left");
 
     $this->db->order_by('sr.date', 'DESC');
+      if (!empty($date)) {
+            if (is_array($date)) {
+                $this->db->where_in('sr.date', $date);
+            } else {
+                $this->db->where('sr.date', $date);
+            }
+        }
     $reports = $this->db->get()->result_array();
     
     // Fetch alerts for each shift report using the new relationship
@@ -344,5 +351,36 @@ public function delete_shift_report($id)
     $this->db->where('id', $id);
     return $this->db->delete('tbl_shift_report');
 }
+
+       public function fetch_shift_report_date($user_id = null, $role = '1')
+        {
+            $this->db->select([
+                "sr.id",
+                "sr.date"
+            ]);
+            $this->db->from('tbl_shift_report AS sr');
+            $this->db->join('tbl_users AS u1', 'u1.id = sr.operator_id_one', 'left');
+            $this->db->join('tbl_users AS u2', 'u2.id = sr.operator_id_two', 'left');
+
+            // Role-based filtering
+            if ($role === '2') {
+                // Supervisor: all submitted reports
+                $this->db->where('sr.status', 'submitted');
+            } else {
+                // Regular user: only their own reports
+                if ($user_id) {
+                    $this->db->group_start();
+                    $this->db->where('sr.operator_id_one', $user_id);
+                    $this->db->or_where('sr.operator_id_two', $user_id);
+                    $this->db->group_end();
+                }
+            }
+
+            $this->db->group_by('date'); // distinct dates
+            $this->db->order_by('date', 'DESC');
+
+            $query = $this->db->get();
+            return $query->result_array(); // Returns array of objects with id & date
+        }
 
 }

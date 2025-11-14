@@ -3,7 +3,7 @@
     <a class="btn btn-primary" data-bs-toggle="modal" href="#exampleModalToggle" role="button">New Report</a>
   </div>
 
-  <table class="table table-hover table-bordered text-center">
+  <table id="vessels" class="table table-hover table-bordered text-center table-responsive">
     <thead>
       <tr>
         <th scope="col"></th>
@@ -11,13 +11,13 @@
         <th scope="col">MMSI No.</th>
         <th scope="col">Vessels Owner Name</th>
         <th scope="col">Owner Address</th>
-        <th scope="col">Owner Cellphone Number</th>
         <th scope="col">Callsign</th>
         <th scope="col">Registration Number</th>
+        <th scope="col">Vessel Status</th>
         <th>Status</th>
       </tr>
     </thead>
-    <tbody>
+    <tbody id="vesselData">
       
     </tbody>
   </table>

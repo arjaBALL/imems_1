@@ -173,7 +173,21 @@
             <button id="resetFiltersBtn" class="btn border btn-sm mt-4"><small><i class="fa-solid fa-arrow-rotate-right"></i> Reset Filters</small></button>
           </div>
         </div>
-        <table id="shifttTable" class="table table-hover table-bordered text-center">
+        <div class="col-md-3">
+          <table id="dateShiftReportTable" class="table table-hover table-bordered text-center">
+            <thead>
+              <tr>
+                <th style="width: 10%;"> <input type="checkbox" id="selectAllToday" class="form-check-input" /></th>
+                <th style="width: ;">Date</th>
+                <th style="width: ;"></th>
+              </tr>
+            </thead>
+              <tbody id="shiftReportDate" >
+              </tbody>
+          </table>
+        </div>
+        <div class="col-md-9">
+          <table id="allShiftReportTable" class="table table-hover table-bordered text-center">
           <thead>
             <tr>
               <th scope="col"></th>
@@ -181,13 +195,12 @@
               <th scope="col">Start Time</th>
               <th scope="col">End Time</th>
               <th scope="col">Summary</th>
-              <th scope="col">Date</th>
               <th scope="col"></th>
             </tr>
           </thead>
             <tbody id="shiftReportData" >
             </tbody>
-        </table>
+        </table></div>
       </div>
   </div>
 
