@@ -82,30 +82,65 @@ class Api extends CI_Controller
         public function fetch_shift_reports()
     {
         header('Content-Type: application/json');
-        $shift_reports = $this->Shift_model->get_shift_reports();
+        $user_id = $this->session->userdata('user_id');
+        $role = $this->session->userdata('role_id'); 
+
+         if ($role === '2'){
+            $shift_reports = $this->Shift_model->get_all_shift_reports();
+         } else{
+            $shift_reports = $this->Shift_model->get_shift_reports($user_id);
+         }
+        
         echo json_encode($shift_reports);
     }
 
         public function fetch_daily_report_date()
     {
-        $daily_reports = $this->Daily_report_model->fetch_daily_report_date();
+        $user_id = $this->session->userdata('user_id');
+        $role = $this->session->userdata('role_id');
+        
+         $daily_reports = $this->Daily_report_model->fetch_daily_report_date($user_id, $role);
         header('Content-Type: application/json');
         echo json_encode($daily_reports);
+    }
+
+    public function fetch_all_user_daily_report(){
+        header('Content-Type: application/json');
+        $date = $this->input->get('date');
+        $users = $this->User_model->get_all_user_daily_report($date);
+        echo json_encode($users);
     }
 
         public function fetch_submitted_daily_report()
     {   
         $date = $this->input->get('date');
-        $report = $this->Daily_report_model->get_all_submitted_report($date);
+         $user_id = $this->session->userdata('user_id'); // get logged-in user
+        $role = $this->session->userdata('role_id');
+        $report = $this->Daily_report_model->get_all_user_submitted_report($date, $user_id, $role);
         echo json_encode($report);
     }
 
-        public function fetch_daily_report_today()
+    public function fetch_user_submitted_daily_report()
+{   
+    header('Content-Type: application/json');
+
+    $user_id = $this->input->get('user_id');
+    $report = $this->Daily_report_model->get_all_user_submitted_report($user_id);
+
+    echo json_encode($report);
+}
+
+
+    public function fetch_daily_report_today()
     {
-        $today = date('Y-m-d'); // get today’s date
-        $report = $this->Daily_report_model->get_all_report($today);
+        $user_id = $this->session->userdata('user_id'); // get logged-in user
+        $role = $this->session->userdata('role_id');
+        $today = date('Y-m-d');
+
+        $report = $this->Daily_report_model->get_all_report($user_id, $today, $role);
         echo json_encode($report);
     }
+
 
          public function print_submitted_daily_report()
     {   
@@ -232,8 +267,10 @@ public function save_daily_report()
         return;
     }
 
+    $user_id = $this->session->userdata('user_id');
 
    $data = [
+        'user_id' => $user_id,
         'vessel_id' => $vessels,
         'mmsi' => $inputmmsi,
         'date' => $inputdate,
@@ -257,7 +294,9 @@ public function save_daily_report()
     public function fetch_daily_report()
     {   
         $date = $this->input->get('date');
-        $report = $this->Daily_report_model->get_all_report($date);
+        $user_id = $this->session->userdata('user_id');
+        $role = $this->session->userdata('role_id');
+        $report = $this->Daily_report_model->get_all_report($user_id, $date, $role);
         echo json_encode($report);
     }
 public function update_report()

@@ -18,6 +18,7 @@ class Data_loader {
     }
 
     public function dropdowns() {
+        $user_id = $this->CI->session->userdata('user_id');
         return [
             'roles'                 => $this->CI->Role_model->get_all_role(),
             'users'                 => $this->CI->User_model->get_all_users(),
@@ -28,9 +29,9 @@ class Data_loader {
             'levels'                => $this->CI->Status_model->get_all_level(),  
             'hstatus'               => $this->CI->Status_model->get_all_hstatus(),
             'daily_reports'         => $this->CI->Daily_report_model->get_daily_report(),
-            'daily_reports_date'    => $this->CI->Daily_report_model->fetch_daily_report_date(),
+            'daily_reports_date'    => $this->CI->Daily_report_model->fetch_daily_report_date($user_id),
             'total_daily_reports'   => $this->CI->Daily_report_model->totalReports(),
-            'shift_reports'         => $this->CI->Shift_model->get_shift_reports(),
+            'shift_reports'         => $this->CI->Shift_model->get_shift_reports($user_id),
             'total_shift_reports'   => $this->CI->Shift_model->totalReports(),
             'total_handovers'       => $this->CI->Status_model->totalHandovers(),               
             'statuses'              => $this->CI->Status_model->get_all_status()

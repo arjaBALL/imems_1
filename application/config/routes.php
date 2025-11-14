@@ -59,7 +59,7 @@ $route['login'] = 'Auth/login';
 //sidebar
 $path = 'Dashboard/';
 $route['dashboard'] = $path . 'dashboard';
-$route['home'] = $path . 'home';
+$route['admin_dashboard'] = $path . 'admin_dashboard';
 $route['daily_report'] = $path . 'daily_report';
 $route['shifts'] = $path . 'shifts';
 $route['user'] = $path . 'user';

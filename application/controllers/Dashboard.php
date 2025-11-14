@@ -71,6 +71,17 @@ class Dashboard extends MY_Controller {
         $this->load->view('main', $data);
     }
 
+        public function admin_dashboard() {
+        $data = array_merge(
+    $this->get_session_data(),
+            $this->data_loader->dropdowns(),
+            ['content' => 'admin_dashboard',
+                'scripts' => [ 'vessels','shifts','admin','sweetalert_custom']],
+            
+        );
+        $this->load->view('main', $data);
+    }
+
     // Vessels page
     public function vessels() {
         $data = $this->get_session_data();

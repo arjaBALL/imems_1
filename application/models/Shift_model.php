@@ -26,7 +26,7 @@ public function insert_shift_report($data) {
 }
 
 
-public function get_shift_reports()
+public function get_shift_reports($user_id)
 {
     $this->db->select([
         "sr.id",
@@ -54,8 +54,81 @@ public function get_shift_reports()
     $this->db->join("tbl_total_handovers AS tho", "tho.id = sr.total_handovers_id", "left");
     $this->db->join("tbl_users AS u1", "u1.id = sr.operator_id_one", "left");
     $this->db->join("tbl_users AS u2", "u2.id = sr.operator_id_two", "left");
-    $this->db->order_by("sr.id", "DESC");
 
+    $this->db->group_start();
+    $this->db->where('sr.operator_id_one', $user_id);
+    $this->db->or_where('sr.operator_id_two', $user_id);
+    $this->db->group_end();
+
+    $this->db->order_by('sr.date', 'DESC');
+    $reports = $this->db->get()->result_array();
+    
+    // Fetch alerts for each shift report using the new relationship
+    foreach ($reports as &$report) {
+        $report['alerts'] = [];
+        
+        // Fetch handovers directly using shift_report_id foreign key
+        $this->db->select('id, alert_id, description, level, status');
+        $this->db->from('tbl_handovers');
+        $this->db->where('shift_report_id', $report['id']);
+        $this->db->order_by('id', 'ASC');
+        
+        $alerts = $this->db->get()->result_array();
+        
+        // Convert level and status IDs to text
+        foreach ($alerts as &$alert) {
+            // Map level ID to text
+            switch($alert['level']) {
+                case '1': $alert['level'] = 'Critical'; break;
+                case '2': $alert['level'] = 'High'; break;
+                case '3': $alert['level'] = 'Standard'; break;
+                default: $alert['level'] = 'Unknown'; break;
+            }
+            
+            // Map status ID to text
+            switch($alert['status']) {
+                case '1': $alert['status'] = 'Open'; break;
+                case '2': $alert['status'] = 'Closed'; break;
+                default: $alert['status'] = 'Unknown'; break;
+            }
+        }
+        
+        $report['alerts'] = $alerts;
+    }
+    
+    return $reports;
+}
+
+public function get_all_shift_reports()
+{
+    $this->db->select([
+        "sr.id",
+        "CONCAT(
+            CONCAT(u1.l_name, ', ', u1.f_name, ' ', u1.m_initial, '.'),
+            ' & ',
+            CONCAT(u2.l_name, ', ', u2.f_name, ' ', u2.m_initial, '.')
+        ) AS operators",
+        "sr.operator_id_one",
+        "sr.operator_id_two",
+        "sr.start_time",
+        "sr.end_time",
+        "sr.shift_period_id",
+        "sr.start_date",
+        "sr.end_date",
+        "sr.summary",
+        "tho.critical AS critical",
+        "tho.high AS high",
+        "tho.standard AS standard",
+        "sr.date",
+        "sr.status",
+        "sr.total_handovers_id",
+    ]);
+    $this->db->from("tbl_shift_report AS sr");
+    $this->db->join("tbl_total_handovers AS tho", "tho.id = sr.total_handovers_id", "left");
+    $this->db->join("tbl_users AS u1", "u1.id = sr.operator_id_one", "left");
+    $this->db->join("tbl_users AS u2", "u2.id = sr.operator_id_two", "left");
+
+    $this->db->order_by('sr.date', 'DESC');
     $reports = $this->db->get()->result_array();
     
     // Fetch alerts for each shift report using the new relationship

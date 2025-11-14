@@ -60,5 +60,24 @@ public function get_all_users()
     return $this->db->where('id', $id)->delete('tbl_users');
 }
 
+public function get_all_user_daily_report($date = null){
+    $this->db->select([
+        "dr.id AS id",
+        "dr.user_id AS user_id",
+        "CONCAT(u.l_name, ', ', u.f_name, ' ', IFNULL(CONCAT(u.m_initial, '.'), '')) AS name",]);
+    $this->db->from('tbl_daily_report AS dr');
+    $this->db->join('tbl_users AS u', 'u.id = dr.user_id', 'left');
+    $this->db->where('dr.status', 'submitted');
+
+     if (!empty($date)) {
+        $this->db->where('DATE(dr.date)', $date);
+    }
+
+    $this->db->group_by('user_id'); 
+    $this->db->order_by('date', 'ASC');
+    $query = $this->db->get();
+    return $query->result_array();
+}
+
     
 }

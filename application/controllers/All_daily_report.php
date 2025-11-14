@@ -17,25 +17,32 @@ class All_daily_report extends CI_Controller
         $this->pdf->load($html, 'shift-endorsement-report.pdf', false); // false = view in browser
     }
 
-    public function generate()
-    {
-        $datesParam = $this->input->get('dates');
+public function generate()
+{
+    $datesParam = $this->input->get('dates');
+    $user_id = $this->session->userdata('user_id');
+    $role = $this->session->userdata('role_id'); // e.g., '1' = user, '2' = supervisor
 
-        if (empty($datesParam)) {
-            show_404();
-        }
-
-        $dates = explode(',', $datesParam);
-
-        $reportData = $this->Daily_report_model->get_all_report_grouped($dates);
-
-        if (empty($reportData)) {
-            show_error('No reports found for the selected date(s).', 404);
-        }
-
-        $html = $this->generate_daily_report($reportData);
-        $this->pdf->load($html, 'shift-endorsement-report.pdf', false);
+    if (empty($datesParam)) {
+        show_404();
     }
+
+    $dates = explode(',', $datesParam);
+
+    // ✅ If supervisor, allow all data (don’t filter by user)
+    if ($role === '2') {
+        $user_id = null;
+    }
+
+    $reportData = $this->Daily_report_model->get_all_report_grouped($user_id, $dates);
+
+    if (empty($reportData)) {
+        show_error('No reports found for the selected date(s).', 404);
+    }
+
+    $html = $this->generate_daily_report($reportData);
+    $this->pdf->load($html, 'shift-endorsement-report.pdf', false);
+}
 
     private function generate_daily_report($report)
     {

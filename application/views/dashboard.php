@@ -173,7 +173,7 @@
             <button id="resetFiltersBtn" class="btn border btn-sm mt-4"><small><i class="fa-solid fa-arrow-rotate-right"></i> Reset Filters</small></button>
           </div>
         </div>
-        <table class="table table-hover table-bordered text-center">
+        <table id="shifttTable" class="table table-hover table-bordered text-center">
           <thead>
             <tr>
               <th scope="col"></th>
@@ -191,7 +191,7 @@
       </div>
   </div>
 
-    <div class="tab-pane fade" id="shift" role="tabpanel" aria-labelledby="shift-tab">
+    <div class="tab-pane fade border p-3" id="shift" role="tabpanel" aria-labelledby="shift-tab">
       <div class="row">
         <div class="col-3">
         <div class="row g-2 mb-3">
@@ -226,36 +226,36 @@
       </div>
     </div>
 
-    <table class="table table-hover table-bordered text-center">
-          <thead>
-            <tr>
-              <th style="width: 10%;"> <input type="checkbox" id="selectAllToday" class="form-check-input" /></th>
-              <th style="width: ;">Date</th>
-              <th style="width: ;"></th>
-            </tr>
-          </thead>
-            <tbody id="dailyReportDate" >
-            </tbody>
-        </table>
-  </div>
-  <div class="col-9">
-      <table class="table table-hover table-bordered text-center">
-    <thead>
-      <tr>
-        <th scope="col"></th>
-        <th scope="col">VESSEL NAME</th>
-        <th scope="col">MMSI/ID</th>
-        <th scope="col">Latitude</th>
-        <th scope="col">Longitude</th>
-        <th scope="col">Address/Port of Registration</th>
-        <th scope="col">Status/Activity</th>
-        <th scope="col">Remarks</th>
-      </tr>
-    </thead>
-    <tbody id="dailyReportData" >
-    </tbody>
-  </table>
-  </div>
+      <table id="dateReportTable" class="table table-hover table-bordered text-center">
+            <thead>
+              <tr>
+                <th style="width: 10%;"> <input type="checkbox" id="selectAllToday" class="form-check-input" /></th>
+                <th style="width: ;">Date</th>
+                <th style="width: ;"></th>
+              </tr>
+            </thead>
+              <tbody id="dailyReportDate" >
+              </tbody>
+          </table>
+      </div>
+      <div class="col-9">
+          <table id="dailyReportTable" class="table table-hover table-bordered text-center">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">VESSEL NAME</th>
+            <th scope="col">MMSI/ID</th>
+            <th scope="col">Latitude</th>
+            <th scope="col">Longitude</th>
+            <th scope="col">Address/Port of Registration</th>
+            <th scope="col">Status/Activity</th>
+            <th scope="col">Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="dailyReportData" >
+        </tbody>
+      </table>
+      </div>
   </div>
 </div>
     <!-- Edit Report Modal -->

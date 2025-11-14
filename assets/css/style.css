@@ -159,3 +159,18 @@ table.table tbody tr.highlight-row td {
 .card-bg {
 	background-color: #60676e2f;
 }
+.pagination-container {
+	text-align: right;
+}
+#ReportTable-top-controls label {
+	font-weight: 500;
+}
+.pagination .page-item.active .page-link {
+	background-color: #007bff;
+	border-color: #007bff;
+	color: white;
+}
+.pagination .page-link {
+	color: #007bff;
+	cursor: pointer;
+}

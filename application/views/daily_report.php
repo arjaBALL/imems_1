@@ -19,7 +19,7 @@
   <div class="tab-content mt-3" id="reportTabsContent">
     <!-- Today Tab -->
     <div class="tab-pane fade show active" id="today" role="tabpanel" aria-labelledby="today-tab">
-      <table class="table table-hover table-bordered text-center">
+      <table id="dailyReportTable" class="table table-hover table-bordered text-center">
         <thead>
           <tr>
             <th>
@@ -78,7 +78,7 @@
         </div>
       </div>
 
-      <table class="table table-hover table-bordered text-center">
+      <table id="ReportTable" class="table table-hover table-bordered text-center">
         <thead>
           <tr>
             <th scope="col"></th>

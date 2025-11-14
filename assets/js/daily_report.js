@@ -150,6 +150,7 @@ $(document).ready(function () {
 						'<tr><td colspan="8" class="text-center">No data available</td></tr>';
 				}
 				$("#dailyReportDate").html(html);
+				// paginateTable("dateReportTable", [5, 10, 25], 5);
 			},
 			error: function () {
 				$("#dailyReportDate").html(
@@ -238,6 +239,7 @@ $(document).ready(function () {
 		}
 
 		$("#ReportData").html(html);
+		paginateTable("ReportTable", [5, 10, 25], 5);
 	}
 
 	function renderReportDailyTable(reports) {
@@ -279,6 +281,7 @@ $(document).ready(function () {
 		}
 
 		$("#dailyReportData").html(html);
+		paginateTable("dailyReportTable", [5, 10, 25], 5);
 	}
 
 	function renderTodayReportTable(reports) {
@@ -343,6 +346,7 @@ $(document).ready(function () {
 		}
 
 		$("#todayReportData").html(html);
+		paginateTable("ReportTable", [5, 10, 25], 5);
 	}
 
 	// **FIX: Add event listeners for filter dropdowns**

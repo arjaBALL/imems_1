@@ -27,12 +27,39 @@
 <form id="loginForm" class="container vh-100 d-flex justify-content-center align-items-center">
   <div class="row w-50 border rounded shadow overflow-hidden">
     
-    <!-- Left column (Logo) -->
-    <div class="col-md-5 bg-primary d-flex flex-column justify-content-center align-items-center text-white p-4">
-      <img src="<?= base_url('public/logo.png') ?>" class="rounded-circle mb-3" style="width:150px" alt="Logo">
-      <h4 class="fw-bold mb-0">IMEMS</h4>
-      <small>Integrated Monitoring System</small>
-    </div>
+<div class="col-md-5 bg-primary d-flex flex-column align-items-center text-white p-4 rounded-3 shadow">
+  <!-- Logo -->
+  <img src="<?= base_url('public/logo.png') ?>" class="rounded-circle mb-4" style="width:130px;" alt="Logo">
+
+  <!-- Letter Highlighted Text -->
+ <div class="d-flex flex-column align-items-start w-100">
+    <p class="fs-4 mb-2 d-flex align-items-center">
+      <span class="d-inline-flex justify-content-center align-items-center fw-bold rounded-circle me-2" 
+            style="width:2rem; height:2rem; font-size:1.2rem; background-color:#FFD700; color:#0d6efd;">R</span>
+      <span class="fs-5">EGIONAL</span>
+    </p>
+    <p class="fs-4 mb-2 d-flex align-items-center">
+      <span class="d-inline-flex justify-content-center align-items-center fw-bold rounded-circle me-2" 
+            style="width:2rem; height:2rem; font-size:1.2rem; background-color:#FF7F50; color:white;">F</span>
+      <span class="fs-5">ISHERIES</span>
+    </p>
+    <p class="fs-4 mb-2 d-flex align-items-center">
+      <span class="d-inline-flex justify-content-center align-items-center fw-bold rounded-circle me-2" 
+            style="width:2rem; height:2rem; font-size:1.2rem; background-color:#40E0D0; color:#0d6efd;">M</span>
+      <span class="fs-5">ONITORING</span>
+    </p>
+    <p class="fs-4 mb-3 d-flex align-items-center">
+      <span class="d-inline-flex justify-content-center align-items-center fw-bold rounded-circle me-2" 
+            style="width:2rem; height:2rem; font-size:1.2rem; background-color:#FF69B4; color:white;">C</span>
+      <span class="fs-5">ENTER</span>
+    </p>
+</div>
+
+
+  <small class="d-block mt-3">IMEMS PROJECT</small>
+  <small class="d-block">VMS Operators Reporting System</small>
+</div>
+
 
     <!-- Right column (Form) -->
     <div class="col-md-7 p-4 bg-light">
