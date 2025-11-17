@@ -4,33 +4,8 @@
   <div class="bg-style p-4 rounded-4 shadow-sm mb-3">
     <div class="row g-4">
 
-      <!-- Card 1 -->
-      <div class="col-md-3">
-        <div class="card border-0 shadow-sm rounded-4 bg-white hover-lift">
-          <div class="card-body p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <div>
-                <h6 class="text-uppercase text-muted mb-1 small fw-semibold">Users</h6>
-                <h4 class="fw-bold mb-0 text-primary"><?= $total_users; ?></h4>
-              </div>
-                <a href="<?= site_url('user') ?>"
-                    class="btn btn-primary rounded-circle d-flex justify-content-center align-items-center shadow-sm"
-                        style="width:48px; height:48px;">
-                    <i class="fa-solid fa-circle-arrow-up fa-rotate-by fa-xl text-white" 
-                        style="--fa-rotate-angle:45deg;"></i>
-                </a>
-            </div>
-            <hr class="my-3">
-            <div class="d-flex align-items-center text-secondary">
-              <i class="fa-solid fa-user me-2 text-primary"></i>
-              <span class="fw-semibold">Total Users</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
      <!-- Shift Reports Card -->
-      <div class="col-md-3">
+      <div class="col-md-4">
         <div class="card border-0 shadow-sm rounded-4 bg-white hover-lift">
           <div class="card-body p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -58,7 +33,7 @@
       </div>
 
     <!-- Daily Report Card -->
-      <div class="col-md-3">
+      <div class="col-md-4">
         <div class="card border-0 shadow-sm rounded-4 bg-white hover-lift">
           <div class="card-body p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -86,7 +61,7 @@
       </div>
 
       <!-- Alerts Card -->
-      <div class="col-md-3">
+      <div class="col-md-4">
         <div class="card border-0 shadow-sm rounded-4 bg-white hover-lift">
           <div class="card-body p-4">
             <div class="d-flex justify-content-between align-items-start mb-3">

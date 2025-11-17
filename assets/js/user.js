@@ -98,6 +98,7 @@ $(document).ready(function () {
 		}
 
 		$("#userData").html(html);
+		setupTable("users", "searchUsers", [10, 25, 50, 100], 10);
 	}
 
 	$(document).on("click", ".editUser", function () {

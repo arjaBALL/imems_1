@@ -588,8 +588,6 @@ public function submit_all_reports() {
     }
 }
 
-
-
 public function delete_shift_report($id)
 {
     $this->load->model('Shift_model');
@@ -600,6 +598,89 @@ public function delete_shift_report($id)
         echo json_encode(['status' => 'error', 'message' => 'Report not found or could not be deleted.']);
     }
 }
+
+public function save_vessels()
+{
+    $vesselname   = $this->input->post('vesselname');
+    $mmsi         = $this->input->post('mmsi');
+    $vesselowner  = $this->input->post('vesselowner');
+    $address      = $this->input->post('address');
+    $callsign     = $this->input->post('callsign');
+    $regnumber    = $this->input->post('regnumber');
+
+    // Default Status = Active
+        $status = "ACTIVE";
+
+    if (
+        empty($vesselname) || 
+        empty($mmsi) || 
+        empty($vesselowner) || 
+        empty($address) || 
+        empty($callsign) || 
+        empty($regnumber)
+    ) {
+        echo json_encode(['status' => 'error', 'message' => 'All fields are required']);
+        return;
+    }
+
+    // Correct vessel fields (example)
+    $data = [
+           'VesselName' => $vesselname,
+            'mmsi_no' => $mmsi,
+            'Owner' => $vesselowner,
+            'ownerAddress' => $address,
+            'radio_callsign' => $callsign,
+            'RegistryNo' => $regnumber,
+            'vesselStatus' => $status,   // default Active
+    ];
+
+    $insert_id = $this->Vessels_model->insert_vessel($data);
+
+    if ($insert_id) {
+        echo json_encode(['status' => 'success']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to insert vessel']);
+    }
+}
+
+public function update_vessels()
+{
+    // Get vessel ID from hidden input
+    $id = $this->input->post('vesselID');
+
+    // Prepare data array to update
+    $data = [
+        'VesselName'    => $this->input->post('editvesselname'),
+        'mmsi_no'       => $this->input->post('editmmsi'),
+        'Owner'         => $this->input->post('editvesselowner'),
+        'ownerAddress'  => $this->input->post('editaddress'),
+        'radio_callsign'=> $this->input->post('editcallsign'),
+        'RegistryNo'    => $this->input->post('editregnumber'),
+        'vesselStatus'  => $this->input->post('editStatus'),
+    ];
+
+    // Call model function to update vessel
+    $result = $this->Vessels_model->update_vessel($id, $data);
+
+    if ($result) {
+        echo json_encode(['status' => 'success', 'message' => 'Vessel updated successfully']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to update vessel']);
+    }
+}
+
+public function delete_vessel()
+{
+    $id = $this->input->post('vesselID');
+    $result = $this->Vessels_model->delete_vessel($id);
+
+    if ($result) {
+        echo json_encode(['status' => 'success']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to delete vessel']);
+    }
+}
+
 
 
 }

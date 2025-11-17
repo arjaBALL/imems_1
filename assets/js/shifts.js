@@ -152,7 +152,7 @@ $(document).ready(function () {
 		}
 
 		$("#shiftReportData").html(html);
-		paginateTable("allShiftReportTable", [10, 25], 5);
+		setupTable("shiftTable", "searchShiftReport", [10, 25, 50, 100], 10);
 	}
 
 	$("#filterLevelSelect, #filterStatusSelect").on("change", function () {
@@ -500,7 +500,12 @@ $(document).ready(function () {
 						'<tr><td colspan="8" class="text-center">No data available</td></tr>';
 				}
 				$("#shiftReportDate").html(html);
-				paginateTable("dateShiftReportTable", [10, 25], 5);
+				setupTable(
+					"allDateShiftDateTable",
+					"searchDate",
+					[10, 25, 50, 100],
+					10
+				);
 			},
 			error: function () {
 				$("#dailyShifttDate").html(

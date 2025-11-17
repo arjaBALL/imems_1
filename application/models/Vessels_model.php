@@ -10,4 +10,23 @@ class Vessels_model extends CI_Model
     return $query->result_array();
 }
 
+
+ public function insert_vessel($data) {
+        $this->db->insert('tbl_fishing_vessels', $data);
+        return $this->db->insert_id();
+    }
+
+    // In Vessels_model.php
+public function update_vessel($id, $data)
+{
+    $this->db->where('vesselID', $id);
+    return $this->db->update('tbl_fishing_vessels', $data);
+}
+
+public function delete_vessel($id)
+{
+    $this->db->where('vesselID', $id);
+    return $this->db->delete('tbl_fishing_vessels');
+}
+
 }

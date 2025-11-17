@@ -20,6 +20,9 @@
     <!-- Today Tab -->
     <div class="tab-pane fade show active" id="today" role="tabpanel" aria-labelledby="today-tab">
       <table id="dailyReportTable" class="table table-hover table-bordered text-center">
+                    <div class="mb-3">
+ <input type="text" id="searchDailyReport" class="form-control mb-3" placeholder="Search vessels table...">
+</div>
         <thead>
           <tr>
             <th>
@@ -79,6 +82,9 @@
       </div>
 
       <table id="ReportTable" class="table table-hover table-bordered text-center">
+            <div class="mb-3">
+ <input type="text" id="searchDaily" class="form-control mb-3" placeholder="Search vessels table...">
+</div>
         <thead>
           <tr>
             <th scope="col"></th>

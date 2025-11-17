@@ -1,4 +1,7 @@
 $(document).ready(function () {
+	$("#dailyReportData").html(
+		'<tr><td colspan="10" class="text-center">No data available (Please click this button <i class="fa-solid fa-expand"></i> in the date)</td></tr>'
+	);
 	// Cache for users data
 	let reportCache = [];
 	loadReport();
@@ -150,7 +153,7 @@ $(document).ready(function () {
 						'<tr><td colspan="8" class="text-center">No data available</td></tr>';
 				}
 				$("#dailyReportDate").html(html);
-				paginateTable("dateReportTable", [10, 25], 5);
+				setupTable("dailyReportDate", "searchDailyDate", [10, 25, 50, 100], 10);
 			},
 			error: function () {
 				$("#dailyReportDate").html(
@@ -281,7 +284,7 @@ $(document).ready(function () {
 		}
 
 		$("#dailyReportData").html(html);
-		paginateTable("dailyReportTable", [10, 25], 5);
+		setupTable("dailyReportTable", "searchDailyReport", [10, 25, 50, 100], 10);
 	}
 
 	function renderTodayReportTable(reports) {
@@ -346,7 +349,7 @@ $(document).ready(function () {
 		}
 
 		$("#todayReportData").html(html);
-		paginateTable("ReportTable", [5, 10, 25], 5);
+		setupTable("ReportTable", "searchDaily", [10, 25, 50, 100], 10);
 	}
 
 	// **FIX: Add event listeners for filter dropdowns**

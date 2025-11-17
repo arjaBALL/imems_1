@@ -52,7 +52,10 @@
 
 </div>   
  </div>
-  <table class="table table-hover table-bordered text-center">
+  <table id="users" class="table table-hover table-bordered text-center">
+     <div class="mb-3">
+ <input type="text" id="searchUsers" class="form-control mb-3" placeholder="Search vessels table...">
+</div>
     <thead>
       <tr>
         <th scope="col">Username</th>

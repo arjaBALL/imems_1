@@ -1,4 +1,10 @@
 $(document).ready(function () {
+	$("#dailyReportData").html(
+		'<tr><td colspan="10" class="text-center">No data available (Please click this button <i class="fa-solid fa-expand"></i> in the operators)</td></tr>'
+	);
+	$("#userData").html(
+		'<tr><td colspan="10" class="text-center">No data available (Please click this button <i class="fa-solid fa-users-viewfinder"></i>)</td></tr>'
+	);
 	// Cache for users data
 	let reportCache = [];
 	loadReport();
@@ -19,9 +25,9 @@ $(document).ready(function () {
 					showSuccess("Success!", "Report added successfully!");
 					$("#reportForm")[0].reset();
 					$("#exampleModalToggle").modal("hide");
-					loadReport();
-					loadTodayReports();
-					loadReportDate();
+					// loadReport();
+					// loadTodayReports();
+					// loadReportDate();
 				} else {
 					showError("Error!", response.message || "Something went wrong!");
 				}
@@ -40,8 +46,8 @@ $(document).ready(function () {
 			dataType: "json",
 			success: function (response) {
 				reportCache = response || [];
-				renderReportTable(reportCache);
-				renderReportDailyTable(reportCache);
+				// renderReportTable(reportCache);
+				// renderReportDailyTable(reportCache);
 			},
 			error: function (xhr, status, error) {
 				console.error("Fetch Error:", xhr.responseText);
@@ -167,7 +173,7 @@ $(document).ready(function () {
 						'<tr><td colspan="8" class="text-center">No data available</td></tr>';
 				}
 				$("#dailyReportDate").html(html);
-				// paginateTable("dateReportTable", [5, 10, 25], 5);
+				setupTable("dailyDateTable", "searchDailyDate", [10, 25, 50, 100], 10);
 			},
 			error: function () {
 				$("#dailyReportDate").html(
@@ -256,7 +262,7 @@ $(document).ready(function () {
 		}
 
 		$("#ReportData").html(html);
-		paginateTable("shifttTable", [5, 10, 25], 5);
+		// paginateTable("shifttTable", [5, 10, 25], 5);
 	}
 
 	function renderReportDailyTable(reports) {
@@ -298,7 +304,7 @@ $(document).ready(function () {
 		}
 
 		$("#dailyReportData").html(html);
-		paginateTable("dailyReportTable", [5, 10, 25], 5);
+		setupTable("dailyReportTable", "searchDailyReport", [10, 25, 50, 100], 10);
 	}
 
 	function renderDailyUserReportTable(reports) {
@@ -326,7 +332,12 @@ $(document).ready(function () {
 		}
 
 		$("#userData").html(html);
-		paginateTable("dailyUserReportTable", [5, 10, 25], 5);
+		setupTable(
+			"dailyUserReportTable",
+			"searchDailyOperator",
+			[10, 25, 50, 100],
+			10
+		);
 	}
 
 	$("#resetFiltersBtn").on("click", function () {

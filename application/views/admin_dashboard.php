@@ -174,7 +174,10 @@
           </div>
         </div>
         <div class="col-md-3">
-          <table id="allDateShiftReportTable" class="table table-hover table-bordered text-center">
+          <table id="allDateShiftDateTable" class="table table-hover table-bordered text-center">
+             <!-- <div class="mb-3">
+              <input type="text" id="searchDateReport" class="form-control mb-3" placeholder="Search...">
+            </div> -->
             <thead>
               <tr>
                 <th style="width: 10%;"> <input type="checkbox" id="selectAllToday" class="form-check-input" /></th>
@@ -188,6 +191,9 @@
         </div>
         <div class="col-md-9">
           <table id="shiftTable" class="table table-hover table-bordered text-center">
+             <div class="mb-3">
+              <input type="text" id="searchShiftReport" class="form-control mb-3" placeholder="Search...">
+            </div>
           <thead>
             <tr>
               <th scope="col"></th>
@@ -195,7 +201,6 @@
               <th scope="col">Start Time</th>
               <th scope="col">End Time</th>
               <th scope="col">Summary</th>
-              <th scope="col">Date</th>
               <th scope="col"></th>
             </tr>
           </thead>
@@ -240,7 +245,7 @@
       </div>
     </div>
 
-      <table id="dateReportTable" class="table table-hover table-bordered text-center">
+      <table id="dailyDateTable" class="table table-hover table-bordered text-center">
             <thead>
               <tr>
                 <th style="width: 10%;"> <input type="checkbox" id="selectAllToday" class="form-check-input" /></th>
@@ -254,6 +259,9 @@
       </div>
       <div class="col-9">
           <table id="dailyUserReportTable" class="table table-hover table-bordered text-center">
+            <div class="mb-3">
+              <input type="text" id="searchDailyOperator" class="form-control mb-3" placeholder="Search...">
+            </div>  
         <thead>
           <tr>
             <th scope="col"></th>
@@ -268,6 +276,9 @@
   </div>
      <div class="col">
           <table id="dailyReportTable" class="table table-hover table-bordered text-center">
+            <div class="mb-3">
+              <input type="text" id="searchDailyReport" class="form-control mb-3" placeholder="Search...">
+            </div>
         <thead>
           <tr>
             <th scope="col"></th>

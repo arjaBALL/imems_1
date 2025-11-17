@@ -5,10 +5,32 @@ class Shift_model extends CI_Model
 {
 
 public function totalReports()
-    {
-        $count = $this->db->count_all('tbl_shift_report');
-        return $count;
-    }
+{
+    $this->db->select('COUNT(DISTINCT tsr.id) AS total'); 
+    $this->db->from('tbl_shift_report tsr');
+
+    // Join operator 1
+    $this->db->join("tbl_users AS u1", "u1.id = tsr.operator_id_one", "left");
+    $this->db->join("tbl_role AS r1", "r1.id = u1.role_id", "left");
+
+    // Join operator 2
+    $this->db->join("tbl_users AS u2", "u2.id = tsr.operator_id_two", "left");
+    $this->db->join("tbl_role AS r2", "r2.id = u2.role_id", "left");
+
+    // Only count reports where at least one operator is User or Operator
+    $this->db->group_start();
+        $this->db->where_in('r1.role', ['User', 'operator']);
+        $this->db->or_where_in('r2.role', ['User', 'operator']);
+    $this->db->group_end();
+
+    // Only count submitted reports
+    $this->db->where('tsr.status', 'submitted');
+
+    $query = $this->db->get();
+    return $query->row()->total;
+}
+
+
 
 public function insert_total_handovers($data) {
     $this->db->insert('tbl_total_handovers', $data);

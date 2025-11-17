@@ -1,3 +1,22 @@
+// $(document).ready(function () {
+// 	// Attach search to vessels table
+// 	setupTableSearch("#searchVessels", "#vessels");
+
+// 	// Attach search to users table
+// 	setupTableSearch("#searchUsers", "#users");
+// });
+
+// function setupTableSearch(searchInputSelector, tableSelector) {
+// 	$(searchInputSelector).on("keyup", function () {
+// 		const query = $(this).val().toLowerCase();
+
+// 		$(`${tableSelector} tbody tr`).each(function () {
+// 			const rowText = $(this).text().toLowerCase();
+// 			$(this).toggle(rowText.indexOf(query) > -1);
+// 		});
+// 	});
+// }
+
 document.addEventListener("DOMContentLoaded", () => {
 	const toggleBtn = document.getElementById("toggleSidebar");
 	const sidebar = document.getElementById("sidebar");

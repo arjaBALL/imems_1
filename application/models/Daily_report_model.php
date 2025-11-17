@@ -3,11 +3,28 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Daily_report_model extends CI_Model
 {
-        public function totalReports()
-    {
-        $count = $this->db->count_all('tbl_daily_report');
-        return $count;
+public function totalReports()
+{
+    $user_id = $this->session->userdata('user_id');
+    $role = $this->session->userdata('role_id');
+
+    $this->db->select('COUNT(DISTINCT dr.id) AS total');
+    $this->db->from('tbl_daily_report dr');
+    $this->db->join("tbl_users u", "u.id = dr.user_id", "left");
+    $this->db->join("tbl_role r", "r.id = u.role_id", "left");
+    $this->db->where('dr.status', 'submitted');
+
+    if (in_array($role, [1])) {
+        $this->db->where('dr.user_id', $user_id);
+    } else {
+        $this->db->where_in('r.role', ['User', 'Operator']);
     }
+
+    $query = $this->db->get();
+    return $query->row()->total;
+}
+
+
         public function insert_daily_report($data) {
             $this->db->insert('tbl_daily_report', $data);
             return $this->db->insert_id();
