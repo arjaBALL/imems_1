@@ -2,6 +2,11 @@ $(document).ready(function () {
 	$("#dailyReportData").html(
 		'<tr><td colspan="10" class="text-center">No data available (Please click this button <i class="fa-solid fa-expand"></i> in the date)</td></tr>'
 	);
+	$(document).on("change", "#vesselsSelect", function () {
+		const mmsi = $(this).find(":selected").data("mmsi"); // get data-mmsi from selected option
+		$("#inputmmsi").val(mmsi || "");
+	});
+
 	// Cache for users data
 	let reportCache = [];
 	loadReport();
@@ -44,7 +49,7 @@ $(document).ready(function () {
 			success: function (response) {
 				reportCache = response || [];
 				renderReportTable(reportCache);
-				renderReportDailyTable(reportCache);
+				// renderReportDailyTable(reportCache);
 			},
 			error: function (xhr, status, error) {
 				console.error("Fetch Error:", xhr.responseText);
@@ -153,7 +158,7 @@ $(document).ready(function () {
 						'<tr><td colspan="8" class="text-center">No data available</td></tr>';
 				}
 				$("#dailyReportDate").html(html);
-				setupTable("dailyReportDate", "searchDailyDate", [10, 25, 50, 100], 10);
+				// setupTable("dailyReportDate", "searchDailyDate", [10, 25, 50, 100], 10);
 			},
 			error: function () {
 				$("#dailyReportDate").html(
@@ -242,7 +247,6 @@ $(document).ready(function () {
 		}
 
 		$("#ReportData").html(html);
-		paginateTable("ReportTable", [10, 25], 5);
 	}
 
 	function renderReportDailyTable(reports) {

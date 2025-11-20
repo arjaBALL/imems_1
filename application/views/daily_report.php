@@ -121,12 +121,14 @@
             <div class="col-4">
               <div class="form-group">
                 <label class="form-label">Vessel Name</label>
-                    <select name="vessels" id="vesselsSelect" class="form-select">
+                   <select name="vessels" id="vesselsSelect" class="form-select">
                       <option value="">Choose:</option>
-                       <?php foreach($vessels as $vessel): ?>
-                          <option value="<?= $vessel['vesselID'] ?>"><?= $vessel['VesselName'] ?></option>
+                      <?php foreach($vessels as $vessel): ?>
+                          <option value="<?= $vessel['vesselID'] ?>" data-mmsi="<?= $vessel['mmsi_no'] ?>">
+                              <?= $vessel['VesselName'] ?>
+                          </option>
                       <?php endforeach; ?>
-                    </select>
+                  </select>
               </div>
             </div>
             <div class="col-4">

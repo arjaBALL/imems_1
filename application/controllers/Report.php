@@ -74,11 +74,11 @@ public function generate($id = null)
         <html>
         <head>
             <style>
-                body {
-                    font-family: "Times New Roman", Times, serif;
-                    font-size: 10pt;
-                    margin: 20px;
-                }
+                body { 
+        font-family: "Poppins", sans-serif; 
+        font-size: 10pt; 
+        margin: 20px; 
+    }
                 .header {
                     text-align: center;
                     margin-bottom: 20px;
@@ -105,7 +105,7 @@ public function generate($id = null)
 
         <body>
             <div class="header">
-                <table style="width:80%; border-collapse: collapse; margin:0 auto;">
+                <table style="width:80%; border-collapse: collapse; margin:0 auto; font-family: times new roman, times, serif;">
                     <tr>
                         <td style="width:20%; vertical-align: top; padding:5px; padding-left:50px;">
                             <img src="' . $logoPath . '" alt="Logo" style="height:130px; width:auto;">
@@ -114,13 +114,15 @@ public function generate($id = null)
                             <p style="margin:0; font-size:10pt;">Republic of the Philippines</p>
                             <p style="margin:0; font-size:10pt;">Department of Agriculture</p>
                             <p style="margin:0; font-size:11pt; font-weight:bold; color:#0000FF;">BUREAU OF FISHERIES & AQUATIC RESOURCES</p>
-                            <p style="margin:0; font-size:8pt;">Regional Office No. 8</p>
+                            <p style="margin:0; font-size:10pt;">Regional Office No. 8</p>
                             <p style="margin:0; font-size:8pt;">SDC Building, Brgy. Marasbaras, Tacloban City</p>
-                            <p style="margin:0; font-size:6pt;">Telefax : (053)3211732/3253174/3213152</p>
-                            <p style="margin:0; font-size:6pt;">Email :
-                                <span style="color:#0000FF;">bfar_region8@yahoo.com or region8@bfar.da.gov.ph</span>
+                            <p style="margin:0; font-size:8pt;">Telefax : (053)3211732/3253174/3213152</p>
+                            <p style="margin:0; font-size:8pt;">Email :
+                                <span style="color:#0000FF;">bfar_region8@yahoo.com</span>
+                                or
+                                <span style="color:#0000FF;"> region8@bfar.da.gov.ph</span>
                             </p>
-                            <p style="margin:0; font-size:6pt;">Website: http://region8.bfar.da.gov.ph</p>
+                            <p style="margin:0; font-size:8pt;">Website: http://region8.bfar.da.gov.ph</p>
                         </td>
                     </tr>
                 </table>
@@ -135,12 +137,12 @@ public function generate($id = null)
                     <tr>
                         <!-- Column 1: Logo (40%) -->
                     <td colspan="5" style="background-color: lightgrey; vertical-align: top; border:1px solid #000;  padding:5px; height:40px;">
-                         <strong>Name:</strong> ' . htmlspecialchars($report['operators']) . '
+                         <strong>Name: ' . htmlspecialchars($report['operators']) . '</strong> 
                         </td>
                     </tr>
                     <tr>
                         <td colspan="5" style="background-color: lightgrey; vertical-align: top; border:1px solid #000; padding:5px; height:40px;">
-                        <strong>Date:</strong> ' . htmlspecialchars($report['date_submitted']) . '
+                        <strong>Date:  ' . htmlspecialchars($report['date_submitted']) . '</strong>
                         </td>
                     </tr>
                     <tr>
@@ -155,7 +157,7 @@ public function generate($id = null)
                         </span>
                         </td>
                          <td style=" text-align:center; width: 20%; vertical-align: top; border:1px solid #000; padding:5px; height:40px;">
-                         <strong></strong> ' . htmlspecialchars($report['start_time']) . '
+                         <strong>' . htmlspecialchars($report['start_time']) . '</strong> 
                         </td>
                          <td style="background-color: lightgrey; text-align:center; width: 20%; vertical-align: top; border:1px solid #000; padding:5px; height:40px;">
                         <span>
@@ -248,7 +250,7 @@ public function generate($id = null)
                         </span>
                         </td>
                          <td style="width: 20%;  text-align:center; vertical-align: top; border:1px solid #000; padding:5px;">
-                        <strong></strong> '. htmlspecialchars($report["critical"]) .'
+                        <strong>'. htmlspecialchars($report["critical"]) .'</strong> 
                         </td>
                          <td style="width: 20%; background-color: lightgrey; text-align:center; vertical-align: top; border:1px solid #000; padding:5px;">
                         <span>
@@ -256,7 +258,7 @@ public function generate($id = null)
                         </span>
                         </td>
                          <td style="width: 20%; text-align:center; vertical-align: top; border:1px solid #000; padding:5px;">
-                        <strong></strong> ' . htmlspecialchars($report['high']) . '
+                        <strong>' . htmlspecialchars($report['high']) . '</strong> 
                         </td>
                          <td style="width: 20%; background-color: lightgrey; text-align:center; vertical-align: top; border:1px solid #000; padding:5px;">
                         <span>
@@ -264,7 +266,7 @@ public function generate($id = null)
                         </span>
                         </td>
                         <td style="width: 20%; text-align:center; vertical-align: top; border:1px solid #000; padding:5px;">
-                        <strong></strong> ' . htmlspecialchars($report['standard']) . '
+                        <strong>' . htmlspecialchars($report['standard']) . '</strong> 
                         </td>
                     </tr>
                      <tr>
@@ -314,7 +316,7 @@ public function generate($id = null)
                         </span>
                         </td>
                          <td colspan="2" style="width: 20%; vertical-align: top; text-align:center; border:1px solid #000; padding:5px;">
-                        
+                            <strong>' . htmlspecialchars($report['operators']) . '</strong>  
                         </td>
                          <td style="width: 20%; background-color: lightgrey; vertical-align: top; text-align:center; border:1px solid #000; padding:5px;">
                         <span>
@@ -322,7 +324,7 @@ public function generate($id = null)
                         </span>
                         </td>
                          <td colspan="2" style="width: 20%; vertical-align: top; text-align:center; border:1px solid #000; padding:5px;">
-                        <strong></strong> ' . htmlspecialchars($report['operators']) . ' 
+                        
                         </td>
                     </tr>
                     <tr>
@@ -332,7 +334,7 @@ public function generate($id = null)
                         </span>
                         </td>
                          <td colspan="2" style="width: 20%; text-align:center; vertical-align: top; border:1px solid #000; padding:5px;">
-                       
+                            <strong>' . htmlspecialchars($report['date']) . '</strong>  <strong> ' . htmlspecialchars($report['end_time']) . '</strong>
                         </td>
                          <td style="width: 20%; vertical-align: top; background-color: lightgrey; text-align:center; border:1px solid #000; padding:5px;">
                         <span>
@@ -340,7 +342,7 @@ public function generate($id = null)
                         </span>
                         </td>
                          <td colspan="2" style="width: 20%; vertical-align: top; text-align:center; border:1px solid #000; padding:5px;">
-                         <strong></strong> ' . htmlspecialchars($report['date']) . ' <strong></strong> ' . htmlspecialchars($report['end_time']) . '
+                         
                         </td>
                     </tr>                   
         </table>
@@ -348,7 +350,7 @@ public function generate($id = null)
         <table style="width:90%; border-collapse: collapse; margin:30px auto 0 auto; text-align:center;">
             <!-- Row 1: Prepared by -->
             <tr>
-                <td style="padding:10px; ">Prepared by:</td>
+                <td style="padding:10px; "><strong>Prepared by:</strong></td>
                 <td style="padding:10px; "></td>
                 <td style="padding:10px; "></td>
                 <td style="padding:10px; "></td>
@@ -356,9 +358,9 @@ public function generate($id = null)
 
             <!-- Row 2: Signature space -->
             <tr>
-                <td style="height:50px; "><strong></strong> ' . htmlspecialchars($report['operators']) . ' </td>
+                <td style="height:50px; "><strong> ' . htmlspecialchars($report['operators']) . '</strong>  </td>
                 <td style="height:50px; "></td>
-                <td style="height:50px; ">Elmer T. Bautista</td>
+                <td style="height:50px; "> <strong>Elmer T. Bautista</strong></td>
                 <td style="height:50px; "></td>
             </tr>
 
@@ -372,9 +374,9 @@ public function generate($id = null)
 
             <!-- Row 4: Labels -->
             <tr>
-                <td style="">VMS Operator</td>
+                <td style=""><strong>VMS Operator(s)</strong></td>
                 <td style=""></td>
-                <td style="">VMS Supervisor</td>
+                <td style=""><strong>VMS Supervisor</strong></td>
                 <td style=""></td>
             </tr>
         </table>

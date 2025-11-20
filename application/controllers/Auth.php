@@ -18,30 +18,44 @@ class Auth extends CI_Controller {
         $this->load->view('login');
     }
 
-    public function login() {
-        $username = $this->input->post('username');
-        $password = $this->input->post('password');
+public function login() {
+    $username = $this->input->post('username');
+    $password = $this->input->post('password');
 
-        if (empty($username) || empty($password)) {
-            echo json_encode(['status'=> 'error', 'message'=> 'All fields required']);
-            return;
-        }
-
-        $user = $this->User_model->validate_user_login($username, $password);
-
-        if ($user) {
-            // Store user session
-            $this->session->set_userdata([
-                'user_id'   => $user->id,
-                'username'  => $user->username,
-                'role_id'   => $user->role_id,
-                'logged_in' => TRUE
-            ]);
-            echo json_encode(['status' => 'success']);
-        } else {
-            echo json_encode(['status' => 'error', 'message' => 'Invalid username or password']);
-        }
+    if (empty($username) || empty($password)) {
+        echo json_encode(['status'=> 'error', 'message'=> 'All fields required']);
+        return;
     }
+
+    $user = $this->User_model->validate_user_login($username, $password);
+
+    if ($user) {
+        // Map role_id to role_name
+        $role_map = [
+            1 => 'operator',
+            2 => 'supervisor',
+        ];
+        $role_name = isset($role_map[$user->role_id]) ? $role_map[$user->role_id] : 'user';
+
+        // Store user session
+        $this->session->set_userdata([
+            'user_id'   => $user->id,
+            'username'  => $user->username,
+            'role_id'   => $user->role_id,
+            'role_name' => $role_name,
+            'logged_in' => TRUE
+        ]);
+
+        // Return JSON with role for front-end redirect
+        echo json_encode([
+            'status' => 'success',
+            'role'   => $role_name
+        ]);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Invalid username or password']);
+    }
+}
+
 
     public function logout() {
         $this->session->sess_destroy();

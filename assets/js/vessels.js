@@ -83,7 +83,7 @@ $(document).ready(function () {
 		}
 
 		$("#vesselData").html(html);
-		setupTable("vessels", "searchVessels", [10, 25, 50, 100], 10);
+		// setupTable("vessels", "searchVessels", [10, 25, 50, 100], 10);
 	}
 
 	$(document).on("click", ".editVessels", function () {

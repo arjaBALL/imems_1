@@ -132,62 +132,65 @@ public function totalReports()
             {
                 return $this->db->where('id', $id)->delete('tbl_daily_report');
             }
+public function get_all_report_grouped($user_id, $dates = [])
+{
+    $this->db->select([
+        "dr.id AS id",
+        "dr.vessel_id",
+        "dr.mmsi",
+        "dr.latitude",
+        "dr.longitude",
+        "dr.port_of_registration",
+        "dr.remarks",
+        "dr.date",
+        "DATE_FORMAT(dr.date, '%M %Y') AS month_year",
+        "v.vesselName",
+        "a.activity",
+        "a.id AS activity_id"
+    ]);
+    $this->db->from('tbl_daily_report AS dr');
+    $this->db->join('tbl_fishing_vessels AS v', 'v.vesselID = dr.vessel_id', 'left');
+    $this->db->join('tbl_activity AS a', 'a.id = dr.activity_id', 'left');
+    
+    if ($user_id !== null) {
+        $this->db->where('dr.user_id', $user_id);
+    }
 
-            public function get_all_report_grouped($user_id, $dates = [])
-        {
-            $this->db->select([
-                "dr.id AS id",
-                "dr.vessel_id",
-                "dr.mmsi",
-                "dr.latitude",
-                "dr.longitude",
-                "dr.port_of_registration",
-                "dr.remarks",
-                "dr.date",
-                "DATE_FORMAT(dr.date, '%M %Y') AS month_year",
-                "v.vesselName",
-                "a.activity",
-                "a.id AS activity_id"
-            ]);
-            $this->db->from('tbl_daily_report AS dr');
-            $this->db->join('tbl_fishing_vessels AS v', 'v.vesselID = dr.vessel_id', 'left');
-            $this->db->join('tbl_activity AS a', 'a.id = dr.activity_id', 'left');
-            $this->db->where('dr.user_id', $user_id);
-            $this->db->order_by('date', 'DESC');
+    if (!empty($dates)) {
+        $this->db->where_in('dr.date', $dates);
+    }
 
-            if (!empty($dates)) {
-                $this->db->where_in('dr.date', $dates); // ✅ filter by selected dates
-            }
+    $this->db->order_by('v.vesselName', 'ASC');
+    $this->db->order_by('dr.date', 'ASC');
 
-            $this->db->order_by('v.vesselName', 'ASC');
+    $results = $this->db->get()->result_array();
 
-            $results = $this->db->get()->result_array();
-
-            // Format latitude/longitude
-            foreach ($results as &$row) {
-                if (!empty($row['latitude'])) {
-                    list($deg, $min, $sec) = explode(' ', $row['latitude']);
-                    $row['latFormatted'] = "{$deg}° {$min}′ {$sec}″";
-                } else {
-                    $row['latFormatted'] = '';
-                }
-
-                if (!empty($row['longitude'])) {
-                    list($deg, $min, $sec) = explode(' ', $row['longitude']);
-                    $row['longFormatted'] = "{$deg}° {$min}′ {$sec}″";
-                } else {
-                    $row['longFormatted'] = '';
-                }
-            }
-
-            // Group by vesselName
-            $grouped = [];
-            foreach ($results as $row) {
-                $grouped[$row['vesselName']][] = $row;
-            }
-
-            return $grouped;
+    // Format latitude/longitude
+    foreach ($results as &$row) {
+        if (!empty($row['latitude'])) {
+            list($deg, $min, $sec) = explode(' ', $row['latitude']);
+            $row['latFormatted'] = "{$deg}° {$min}′ {$sec}″";
+        } else {
+            $row['latFormatted'] = '';
         }
+
+        if (!empty($row['longitude'])) {
+            list($deg, $min, $sec) = explode(' ', $row['longitude']);
+            $row['longFormatted'] = "{$deg}° {$min}′ {$sec}″";
+        } else {
+            $row['longFormatted'] = '';
+        }
+    }
+    unset($row); // ✅ CRITICAL: Unset the reference to avoid issues
+
+    // Group by vesselName
+    $grouped = [];
+    foreach ($results as $row) {
+        $grouped[$row['vesselName']][] = $row;
+    }
+
+    return $grouped;
+}
 
        public function fetch_daily_report_date($user_id = null, $role = '1')
         {

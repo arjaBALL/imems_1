@@ -21,7 +21,7 @@ public function generate()
 {
     $datesParam = $this->input->get('dates');
     $user_id = $this->session->userdata('user_id');
-    $role = $this->session->userdata('role_id'); // e.g., '1' = user, '2' = supervisor
+    $role = $this->session->userdata('role_id');
 
     if (empty($datesParam)) {
         show_404();
@@ -29,8 +29,7 @@ public function generate()
 
     $dates = explode(',', $datesParam);
 
-    // ✅ If supervisor, allow all data (don’t filter by user)
-    if ($role === '2') {
+    if ($role == 2) {
         $user_id = null;
     }
 
@@ -43,7 +42,6 @@ public function generate()
     $html = $this->generate_daily_report($reportData);
     $this->pdf->load($html, 'shift-endorsement-report.pdf', false);
 }
-
     private function generate_daily_report($report)
     {
         $logoPath = base_url('public/logo.png');
@@ -75,7 +73,7 @@ public function generate()
     /* Default font for body is Poppins */
     body { 
         font-family: "Poppins", sans-serif; 
-        font-size: 10pt; 
+        font-size: 12pt; 
         margin: 20px; 
     }
 
@@ -141,7 +139,7 @@ public function generate()
         </head>
         <body>
             <div class="header">
-    <table style="width:80%; margin:0 auto; border-collapse: collapse; border: none;">
+    <table style="width:80%; margin:0 auto; border-collapse: collapse; border: none; font-family: times new roman, times, serif;">
         <tr>
             <td style="width:20%; vertical-align: top; padding:5px; text-align: center; border: none;">
                 <img src="' . $logoPath . '" alt="Logo" style="height:140px; width:auto;">

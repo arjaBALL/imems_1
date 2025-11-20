@@ -1,3 +1,16 @@
+const togglePassword = document.getElementById("togglePassword");
+const password = document.getElementById("password");
+
+togglePassword.addEventListener("click", function () {
+	// Toggle the type attribute
+	const type =
+		password.getAttribute("type") === "password" ? "text" : "password";
+	password.setAttribute("type", type);
+
+	// Toggle the eye icon
+	this.classList.toggle("fa-eye");
+	this.classList.toggle("fa-eye-slash");
+});
 $(document).ready(function () {
 	$("#loginForm").on("submit", function (e) {
 		e.preventDefault();
@@ -28,7 +41,11 @@ $(document).ready(function () {
 					});
 
 					setTimeout(() => {
-						window.location.href = BASE_URL + "index.php/dashboard";
+						if (res.role && res.role.toLowerCase() === "supervisor") {
+							window.location.href = BASE_URL + "index.php/admin_dashboard";
+						} else {
+							window.location.href = BASE_URL + "index.php/dashboard";
+						}
 					}, 1500);
 				} else {
 					Swal.fire({
@@ -36,6 +53,8 @@ $(document).ready(function () {
 						title: "Login Failed",
 						text: res.message || "Invalid username or password.",
 					});
+					$("#loginForm")[0].reset();
+					$("input[name='username']").focus();
 				}
 			},
 			error: function (err) {

@@ -48,7 +48,7 @@ public function generate()
     <head>
         <style>
             body {
-                font-family: "Times New Roman", Times, serif;
+                  font-family: "Poppins", sans-serif; 
                 font-size: 10pt;
                 margin: 20px;
             }
@@ -64,7 +64,7 @@ public function generate()
     </head>
     <body>
         <div class="header">
-            <table style="width:80%; margin:0 auto; border-collapse: collapse; border: none;">
+            <table style="width:80%; margin:0 auto; border-collapse: collapse; border: none; font-family: times new roman, times, serif;">
                 <tr>
                     <td style="width:20%; vertical-align: top; padding:5px; padding-left:0px; text-align: center; border: none;">
                         <img src="' . $logoPath . '" alt="Logo" style="height:140px; width:auto;">
