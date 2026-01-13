@@ -1,4 +1,7 @@
 $(document).ready(function () {
+	$("#dailyReportData").html(
+		'<tr><td colspan="10" class="text-center">No data available (Please click this button <i class="fa-solid fa-expand"></i> in the date)</td></tr>'
+	);
 	let reportCache = [];
 	loadReport();
 	loadShifttDate();
@@ -106,11 +109,11 @@ $(document).ready(function () {
 				// ✅ If DRAFT — show Submit, Edit, Delete
 				if (report.status && report.status.toLowerCase() === "draft") {
 					actionButtons = `
-					<button class="btn btn-sm btn-success submitReportBtn"
+					<button class="btn btn-sm btn-success submitShiftReportBtn"
 						data-id="${report.id}" title="Submit Report">
 						<i class="fa-solid fa-paper-plane"></i>
 					</button>
-					<button class="btn btn-sm btn-primary editReportBtn"
+					<button class="btn btn-sm btn-primary editShiftReportBtn"
 						data-id="${report.id}"
 						data-bs-toggle="modal"
 						data-bs-target="#editReportModal"
@@ -165,7 +168,7 @@ $(document).ready(function () {
 		renderReportTable(reportCache);
 	});
 
-	$(document).on("click", ".editReportBtn", function () {
+	$(document).on("click", ".editShiftReportBtn", function () {
 		const reportId = $(this).data("id");
 		const report = reportCache.find((r) => r.id == reportId);
 		if (!report) return showError("Error!", "Report not found.");
@@ -365,7 +368,8 @@ $(document).ready(function () {
 			},
 		});
 	});
-	$(document).on("click", ".submitReportBtn", function () {
+
+	$(document).on("click", ".submitShiftReportBtn", function () {
 		const reportId = $(this).data("id");
 
 		Swal.fire({

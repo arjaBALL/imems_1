@@ -1,4 +1,37 @@
 $(document).ready(function () {
+	const searchInput = document.getElementById("searchVessels");
+	const tableBody = document.getElementById("vesselData");
+
+	searchInput.addEventListener("keyup", function () {
+		const filter = this.value.toLowerCase();
+		const rows = tableBody.getElementsByTagName("tr");
+		let visibleCount = 0;
+
+		for (let i = 0; i < rows.length; i++) {
+			const rowText = rows[i].textContent.toLowerCase();
+			if (rowText.includes(filter)) {
+				rows[i].style.display = "";
+				visibleCount++;
+			} else {
+				rows[i].style.display = "none";
+			}
+		}
+
+		// Remove existing "No vessels found" row
+		const noDataRow = document.getElementById("noVesselRow");
+		if (noDataRow) {
+			noDataRow.remove();
+		}
+
+		// If no rows visible, show "No vessels found"
+		if (visibleCount === 0) {
+			const tr = document.createElement("tr");
+			tr.id = "noVesselRow";
+			tr.innerHTML = `<td colspan="9">No vessels found</td>`;
+			tableBody.appendChild(tr);
+		}
+	});
+
 	let vesselsCache = [];
 	loadVessels();
 
@@ -83,7 +116,7 @@ $(document).ready(function () {
 		}
 
 		$("#vesselData").html(html);
-		// setupTable("vessels", "searchVessels", [10, 25, 50, 100], 10);
+		setupTable("vessels", "searchVessels", [10, 25, 50, 100], 10);
 	}
 
 	$(document).on("click", ".editVessels", function () {

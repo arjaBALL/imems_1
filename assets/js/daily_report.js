@@ -13,6 +13,31 @@ $(document).ready(function () {
 	loadTodayReports();
 	loadReportDate();
 
+	$("#vesselForm").submit(function (e) {
+		e.preventDefault();
+
+		$.ajax({
+			url: BASE_URL + "index.php/Api/save_vessels",
+			type: "POST",
+			data: $(this).serialize(),
+			dataType: "json",
+			success: function (response) {
+				if (response.status === "success") {
+					showSuccess("Success!", "Vessel added successfully!");
+					$("#vesselForm")[0].reset();
+					$("#exampleModalToggle").modal("hide");
+					loadVessels(); // Reload table and cache
+				} else {
+					showError("Error!", response.message || "Something went wrong!");
+				}
+			},
+			error: function (xhr, status, error) {
+				console.error("AJAX Error:", xhr.responseText);
+				showError("AJAX Error!", "An error occurred while saving the vessel.");
+			},
+		});
+	});
+
 	// Form submission for adding new user
 	$("#reportForm").submit(function (e) {
 		e.preventDefault();
@@ -247,6 +272,7 @@ $(document).ready(function () {
 		}
 
 		$("#ReportData").html(html);
+		setupTable("ReportTable", "searchReport", [10, 25, 50, 100], 10);
 	}
 
 	function renderReportDailyTable(reports) {
@@ -288,7 +314,7 @@ $(document).ready(function () {
 		}
 
 		$("#dailyReportData").html(html);
-		setupTable("dailyReportTable", "searchDailyReport", [10, 25, 50, 100], 10);
+		setupTable("dailyReportTable", [10, 25, 50, 100], 10);
 	}
 
 	function renderTodayReportTable(reports) {
@@ -353,7 +379,7 @@ $(document).ready(function () {
 		}
 
 		$("#todayReportData").html(html);
-		setupTable("ReportTable", "searchDaily", [10, 25, 50, 100], 10);
+		setupTable("dailyReportTable", "searchDaily", [10, 25, 50, 100], 10);
 	}
 
 	// **FIX: Add event listeners for filter dropdowns**

@@ -2,14 +2,154 @@ $(document).ready(function () {
 	$("#dailyReportData").html(
 		'<tr><td colspan="10" class="text-center">No data available (Please click this button <i class="fa-solid fa-expand"></i> in the operators)</td></tr>'
 	);
+	$("#shiftReportData").html(
+		'<tr><td colspan="10" class="text-center">No data available (Please click this button <i class="fa-solid fa-expand"></i> in the date)</td></tr>'
+	);
 	$("#userData").html(
 		'<tr><td colspan="10" class="text-center">No data available (Please click this button <i class="fa-solid fa-users-viewfinder"></i>)</td></tr>'
 	);
 	// Cache for users data
 	let reportCache = [];
-	loadReport();
 	loadTodayReports();
 	loadReportDate();
+	loadShifttDate();
+
+	function loadShifttDate() {
+		$.ajax({
+			url: BASE_URL + "index.php/Api/fetch_shift_report_date",
+			method: "GET",
+			dataType: "json",
+			success: function (reports) {
+				let html = "";
+				if (reports.length > 0) {
+					reports.forEach((report, i) => {
+						html += `<tr>
+                      <td><input type="checkbox" class="form-check-input checkRowToday" value="${
+												report.date
+											}"></td>
+						<td>${report.date || ""}</td>
+						<td>
+						<button class="btn btn-sm btn-info shiftReportBtn" 
+								data-date="${report.date}" 
+								title="Daily Report">
+							<i class="fa-solid fa-expand"></i>
+						</button>
+						</td>
+                    </tr>`;
+					});
+				} else {
+					html =
+						'<tr><td colspan="8" class="text-center">No data available</td></tr>';
+				}
+				$("#shiftReportDate").html(html);
+				setupTable(
+					"allDateShiftDateTable",
+					"searchDate",
+					[10, 25, 50, 100],
+					10
+				);
+			},
+			error: function () {
+				$("#dailyShifttDate").html(
+					'<tr><td colspan="8" class="text-center">Failed to load data</td></tr>'
+				);
+			},
+		});
+	}
+
+	$(document).on("click", ".shiftReportBtn", function () {
+		const selectedDate = $(this).data("date");
+
+		$.ajax({
+			url: BASE_URL + "index.php/Api/fetch_submitted_shift_report",
+			method: "GET",
+			data: { date: selectedDate },
+			dataType: "json",
+			success: function (reports) {
+				renderShiftReportTable(reports);
+			},
+			error: function () {
+				$("#shiftReportData").html(
+					'<tr><td colspan="6" class="text-center">Failed to load data</td></tr>'
+				);
+			},
+		});
+	});
+
+	function renderShiftReportTable(reports) {
+		let html = "";
+
+		if (reports && reports.length > 0) {
+			$.each(reports, function (i, report) {
+				let actionButtons = "";
+				let rowClass = "";
+
+				if (
+					report.status === null ||
+					report.status === "" ||
+					report.status.toLowerCase() === "draft"
+				) {
+					actionButtons = `
+                    <button class="btn btn-sm btn-success submitReportBtn"
+                        data-id="${report.id}" title="Submit Report">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>	
+                `;
+				} else if (
+					report.status &&
+					report.status.toLowerCase() === "submitted"
+				) {
+					rowClass = "table-success";
+					actionButtons = `
+                    <button class="btn btn-sm btn-warning printReportBtn"
+                        data-id="${report.id}" title="Print PDF">
+                        <i class="fa-solid fa-print"></i>
+                    </button>
+                `;
+				}
+
+				html += `
+                <tr class="${rowClass}">
+                    <td>${i + 1}</td>
+                    <td>${report.operators || ""}</td>
+                    <td>${report.start_time || ""}</td>
+                    <td>${report.end_time || ""}</td>
+                    <td>${report.summary || ""}</td>
+                    <td>${actionButtons}</td>
+                </tr>
+            `;
+			});
+		} else {
+			html =
+				'<tr><td colspan="6" class="text-center">No data available</td></tr>';
+		}
+
+		$("#shiftReportData").html(html);
+		setupTable("shiftTable", "searchShiftReport", [10, 25, 50, 100], 10);
+	}
+
+	$(document).on("click", ".printReportBtn", function () {
+		const reportId = $(this).data("id");
+		window.open(BASE_URL + "index.php/report/generate/" + reportId, "_blank");
+	});
+
+	function loadReport() {
+		$.ajax({
+			url: BASE_URL + "index.php/Api/fetch_shift_reports",
+			type: "GET",
+			dataType: "json",
+			success: function (response) {
+				reportCache = response || [];
+				renderReportTable(reportCache);
+			},
+			error: function (xhr) {
+				console.error("Fetch Error:", xhr.responseText);
+				$("#shiftReportData").html(
+					'<tr><td colspan="9" class="text-center text-danger">Error fetching data</td></tr>'
+				);
+			},
+		});
+	}
 
 	// Form submission for adding new user
 	$("#reportForm").submit(function (e) {
@@ -215,18 +355,7 @@ $(document).ready(function () {
                     <button class="btn btn-sm btn-success submitReportBtn"
                         data-id="${report.id}" title="Submit Report">
                         <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                    <button class="btn btn-sm btn-primary editReportBtn"
-                        data-id="${report.id}"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editReportModal"
-                        title="Edit">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                    </button>
-                    <button class="btn btn-sm btn-danger deleteReportBtn"
-                        data-id="${report.id}" title="Delete">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+                    </button>	
                 `;
 				} else if (
 					report.status &&

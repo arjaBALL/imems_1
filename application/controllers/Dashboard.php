@@ -41,7 +41,7 @@ class Dashboard extends MY_Controller {
     $this->get_session_data(),
             $this->data_loader->dropdowns(),
             ['content' => 'daily_report',
-                'scripts' => ['daily_report', 'vessels','sweetalert_custom']],
+                'scripts' => ['daily_report','sweetalert_custom']],
             
         );
         $this->load->view('main', $data);
@@ -64,18 +64,18 @@ class Dashboard extends MY_Controller {
     $this->get_session_data(),
             $this->data_loader->dropdowns(),
             ['content' => 'dashboard',
-                'scripts' => [ 'vessels','shifts','daily_report','sweetalert_custom']],
+                'scripts' => ['shifts','daily_report','sweetalert_custom']],
             
         );
         $this->load->view('main', $data);
     }
 
-    public function admin_dashboard() {
+    public function admin_dashboard() { 
         $data = array_merge(
     $this->get_session_data(),
             $this->data_loader->dropdowns(),
             ['content' => 'admin_dashboard',
-                'scripts' => [ 'vessels','shifts','admin','sweetalert_custom']],
+                'scripts' => ['admin','sweetalert_custom']],
             
         );
         $this->load->view('main', $data);

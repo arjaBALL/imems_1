@@ -172,7 +172,7 @@ function initAlertTable() {
 
 		// Initialize 5 rows if empty
 		if (tableBody.children.length === 0) {
-			for (let i = 0; i < 5; i++) createRow();
+			for (let i = 0; i < 1; i++) createRow();
 		} else {
 			document
 				.querySelectorAll("#alertTable .level-select")

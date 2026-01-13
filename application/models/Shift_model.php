@@ -121,7 +121,7 @@ public function get_shift_reports($user_id)
     return $reports;
 }
 
-public function get_all_shift_reports($date = null)
+public function get_all_shift_reports($date = null, $user_id = null, $role = '1')
 {
     $this->db->select([
         "sr.id",
@@ -150,14 +150,29 @@ public function get_all_shift_reports($date = null)
     $this->db->join("tbl_users AS u1", "u1.id = sr.operator_id_one", "left");
     $this->db->join("tbl_users AS u2", "u2.id = sr.operator_id_two", "left");
 
-    $this->db->order_by('sr.date', 'DESC');
-      if (!empty($date)) {
-            if (is_array($date)) {
-                $this->db->where_in('sr.date', $date);
-            } else {
-                $this->db->where('sr.date', $date);
-            }
+    if ($role === '2') {
+        // Supervisor: all submitted reports
+        $this->db->where('sr.status', 'submitted');
+    } else {
+        // Regular user: only their own reports
+        if ($user_id) {
+            $this->db->group_start();
+            $this->db->where('sr.operator_id_one', $user_id);
+            $this->db->or_where('sr.operator_id_two', $user_id);
+            $this->db->group_end();
         }
+    }
+    
+    // Add date filtering
+    if (!empty($date)) {
+        if (is_array($date)) {
+            $this->db->where_in('sr.date', $date);
+        } else {
+            $this->db->where('sr.date', $date);
+        }
+    }
+    
+    $this->db->order_by('sr.date', 'DESC');
     $reports = $this->db->get()->result_array();
     
     // Fetch alerts for each shift report using the new relationship

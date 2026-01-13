@@ -168,41 +168,67 @@ class Api extends CI_Controller
         echo json_encode($report);
     }
 
-    public function save_user()
-    {
-        $userName = $this->input->post('userName');
-        $lastName = $this->input->post('lastName');
-        $firstName = $this->input->post('firstName');
-        $middleName = $this->input->post('middleName');
-        $contactNumber = $this->input->post('contactNumber');
-        $role = $this->input->post('role');
-        $office = $this->input->post('office');
-        $status = $this->input->post('status');
-        $password = $this->input->post('password');
+public function save_user()
+{
+    // Sanitize inputs
+    $userName   = trim($this->input->post('userName', true));
+    $lastName   = trim($this->input->post('lastName', true));
+    $firstName  = trim($this->input->post('firstName', true));
+    $middleName = trim($this->input->post('middleName', true));
 
-        if (empty($lastName) || empty($firstName) || empty($middleName) || empty($userName) || empty($contactNumber) || empty($role) || empty($office) || empty($password)) {
-            echo json_encode(['status' => 'error', 'message' => 'All Fields Required']);
-            return;
-        }
+    // Country code + number
+    $countryCode   = $this->input->post('country_code', true) ?? '+63';
+    $contactNumber = trim($this->input->post('contact_number', true));
 
-        $data = [
-            'username' => $userName,
-            'l_name' => $lastName,
-            'f_name' => $firstName,
-            'm_initial' => $middleName,
-            'c_number' => $contactNumber,
-            'role_id' => $role,
-            'office_id' => $office,
-            'status_id' => $status,
-            'password' => password_hash($password, PASSWORD_DEFAULT)
-        ];
-        $insert_id = $this->User_model->insert_user($data);
-        if ($insert_id) {
-            echo json_encode(['status' => 'success']);
-        } else {
-            echo json_encode(['status' => 'error', 'message' => 'Failed to insert user']);
-        }
+    $role    = $this->input->post('role', true);
+    $office  = $this->input->post('office', true);
+    $password = $this->input->post('password', true);
+
+    $status = 1;
+
+    // 🔎 Basic validation
+    if (
+        empty($lastName) || empty($firstName) || empty($middleName) ||
+        empty($userName) || empty($contactNumber) ||
+        empty($role) || empty($office) || empty($password)
+    ) {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'All fields are required'
+        ]);
+        return;
     }
+
+    // 📱 Normalize Philippine numbers
+    $contactNumber = preg_replace('/\D/', '', $contactNumber); // digits only
+    $contactNumber = ltrim($contactNumber, '0'); // remove leading zero
+    $fullContact   = $countryCode . $contactNumber;
+
+    // 🔐 Prepare data
+    $data = [
+        'username'   => $userName,
+        'l_name'     => $lastName,
+        'f_name'     => $firstName,
+        'm_initial'  => $middleName,
+        'c_number'   => $fullContact, // VARCHAR column
+        'role_id'    => $role,
+        'office_id'  => $office,
+        'status_id'  => $status,
+        'password'   => password_hash($password, PASSWORD_DEFAULT),
+    ];
+
+    // 💾 Save
+    $insert_id = $this->User_model->insert_user($data);
+
+    if ($insert_id) {
+        echo json_encode(['status' => 'success']);
+    } else {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Failed to insert user'
+        ]);
+    }
+}
 
     public function fetch_users()
     {
@@ -210,35 +236,69 @@ class Api extends CI_Controller
         echo json_encode($users);
     }
 
-    public function update_user()
-    {
-        $id = $this->input->post('id');
+   public function update_user()
+{
+    $id = $this->input->post('id', true);
 
-        $data = [
-            'username' => $this->input->post('userName'),
-            'l_name' => $this->input->post('lastName'),
-            'f_name' => $this->input->post('firstName'),
-            'm_initial' => $this->input->post('middleName'),
-            'c_number' => $this->input->post('contactNumber'),
-            'role_id' => $this->input->post('role'),
-            'office_id' => $this->input->post('office'),
-            'status_id' => $this->input->post('status'),
-        ];
+    // Sanitize and trim inputs
+    $userName   = trim($this->input->post('userName', true));
+    $lastName   = trim($this->input->post('lastName', true));
+    $firstName  = trim($this->input->post('firstName', true));
+    $middleName = trim($this->input->post('middleName', true));
 
-        // Only update password if provided
-        $password = $this->input->post('password');
-        if (!empty($password)) {
-            $data['password'] = password_hash($password, PASSWORD_DEFAULT);
-        }
+    // Country code + contact number
+    $countryCode   = $this->input->post('country_code', true) ?? '+63';
+    $contactNumber = trim($this->input->post('contact_number', true));
 
-        $result = $this->User_model->update_user($id, $data);
+    $role   = $this->input->post('role', true);
+    $office = $this->input->post('office', true);
+    $status = $this->input->post('status', true) ?? 1;
+    $password = $this->input->post('password', true);
 
-        if ($result) {
-            echo json_encode(['status' => 'success']);
-        } else {
-            echo json_encode(['status' => 'error', 'message' => 'Failed to update user']);
-        }
+    // Validation
+    if (
+        empty($id) || empty($userName) || empty($lastName) || empty($firstName) || empty($middleName) ||
+        empty($contactNumber) || empty($role) || empty($office)
+    ) {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'All required fields must be filled'
+        ]);
+        return;
     }
+
+    // Normalize phone number: remove non-digits and leading zero
+    $contactNumber = preg_replace('/\D/', '', $contactNumber);
+    $contactNumber = ltrim($contactNumber, '0');
+    $fullContact   = $countryCode . $contactNumber;
+
+    // Prepare data array
+    $data = [
+        'username'  => $userName,
+        'l_name'    => $lastName,
+        'f_name'    => $firstName,
+        'm_initial' => $middleName,
+        'c_number'  => $fullContact, // store full international number
+        'role_id'   => $role,
+        'office_id' => $office,
+        'status_id' => $status
+    ];
+
+    // Only update password if provided
+    if (!empty($password)) {
+        $data['password'] = password_hash($password, PASSWORD_DEFAULT);
+    }
+
+    // Update in DB
+    $result = $this->User_model->update_user($id, $data);
+
+    if ($result) {
+        echo json_encode(['status' => 'success']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to update user']);
+    }
+}
+
 
     public function delete_user() {
     $id = $this->input->post('id'); // Get user ID from AJAX
@@ -501,11 +561,19 @@ public function update_shift_report()
 public function update_shift_status()
 {
     $id = $this->input->post('id');
+    $status = $this->input->post('status');
 
-    if (empty($id)) {
+    if (empty($id) || empty($status)) {
         echo json_encode(['status' => 'error', 'message' => 'Missing report ID.']);
         return;
+    }if (empty($id) || empty($status)) {
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Missing required data.'
+        ]);
+        return;
     }
+
 
     $this->load->model('Shift_model');
       $data = [

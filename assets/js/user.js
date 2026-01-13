@@ -113,10 +113,25 @@ $(document).ready(function () {
 			$("#editLastName").val(user.l_name);
 			$("#editMiddleName").val(user.m_initial);
 			$("#editUserName").val(user.username);
-			$("#editContactNumber").val(user.c_number);
 			$("#editRoleSelect").val(user.role_id);
 			$("#editOfficeSelect").val(user.office_id);
 			$("#editStatusSelect").val(user.status_id);
+
+			// Split contact number into country code + local number
+			let fullNumber = user.c_number || "";
+			let countryCode = "+63"; // default
+			let localNumber = fullNumber;
+
+			if (fullNumber.startsWith("+")) {
+				const match = fullNumber.match(/^(\+\d{1,3})(\d+)/);
+				if (match) {
+					countryCode = match[1]; // +63, +1, etc.
+					localNumber = match[2]; // rest of number
+				}
+			}
+
+			$("#editCountryCode").val(countryCode);
+			$("#editContactNumber").val(localNumber);
 
 			// Show modal
 			$("#editUserModal").modal("show");
